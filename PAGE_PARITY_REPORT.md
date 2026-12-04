@@ -230,3 +230,10 @@ This check validates the URLs rendered by the site. Third-party booking and paym
 The header now shows Home, Pilgrimage, Destinations, Retreats and Adventure, plus Plan my trip. Other pages are accessible from the footer and contextual links. Home is the requested navigation label for the homepage; the video headline remains in place.
 
 The three service pages now use distinct photographs, documented in the [image manifest](IMAGE_MANIFEST.md). The homepage enquiry uses the existing trip enquiry and WhatsApp handoff in a timed dialog. The homepage still includes package search.
+
+
+## Orange and white site update
+
+The refreshed header groups ticketing, transport, hotel booking and customised tours in one dropdown. The original five reviews appear in a single swipe- and keyboard-operable slider. All 73 individual tour pages have an image. Some trek illustrations depict representative Himalayan scenery, as marked on the relevant detail pages. Photographer links, dimensions and the founder portrait’s provenance are in the [image manifest](IMAGE_MANIFEST.md).
+
+The final browser scan passed on all 97 routes at 360, 390, 768, 1024 and 1440 px. It checked document titles, page overflow, duplicate card image URLs and package hero assignments. The Services dropdown, review slider controls and AI-retouched founder portrait were also exercised in Chromium.

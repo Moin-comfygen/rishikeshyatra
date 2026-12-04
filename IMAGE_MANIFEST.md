@@ -182,3 +182,41 @@ Original-site photos and badges mapped to local WebP files. The existing hero an
 | [Passenger airplane](https://www.pexels.com/photo/passenger-airplane-taking-off-from-airport-runway-37848905/) | [3840 px](images/air-ticket-photo.webp), [1440 px](images/air-ticket-photo-1440.webp), [640 px](images/air-ticket-photo-640.webp) | Air Ticket |
 | [White coach](https://www.pexels.com/photo/bus-parked-on-a-parking-lot-18029609/) | [1920 px](images/bus-ticket-photo.webp), [640 px](images/bus-ticket-photo-640.webp) | Bus Ticket |
 | [Hotel guest room](https://www.pexels.com/photo/luxury-hotel-room-with-modern-interior-design-34672504/) | [1920 px](images/hotel-booking-photo.webp), [640 px](images/hotel-booking-photo-640.webp) | Hotel Booking Assistance, illustrative |
+
+
+## Orange and white site update
+
+Destination imagery replaces previously missing card images. Full-resolution derivatives are capped at 3840 pixels wide where the source supports that resolution. Smaller renditions are served through responsive source sets. Representative trek photos are labelled on their package pages.
+
+| Page | Photograph source | Local file | Dimensions |
+| --- | --- | --- | --- |
+| Dehradun | [Original travel photograph](https://www.pexels.com/photo/28657699/) | [WebP](images/destination-28657699.webp) | 3000 × 4000 |
+| Mussoorie | [Original travel photograph](https://www.pexels.com/photo/41294502/) | [WebP](images/destination-41294502.webp) | 3067 × 4600 |
+| Jim Corbett | [Original travel photograph](https://commons.wikimedia.org/wiki/File:Forest_-_Jim_Corbett.jpg) | [WebP](images/corbett-forest.webp) | 3456 × 2592 |
+| Nainital | [Original travel photograph](https://www.pexels.com/photo/29092077/) | [WebP](images/destination-29092077.webp) | 2268 × 4032 |
+| Chopta | [Original travel photograph](https://www.pexels.com/photo/10432965/) | [WebP](images/destination-10432965.webp) | 3840 × 2560 |
+| Auli | [Original travel photograph](https://www.pexels.com/photo/36951965/) | [WebP](images/destination-36951965.webp) | 3840 × 2555 |
+| Kashi / Prayag Yatra | [Original travel photograph](https://www.pexels.com/photo/30218192/) | [WebP](images/destination-30218192.webp) | 3840 × 2158 |
+| Kashi Dwadash Jyotirling | [Original travel photograph](https://www.pexels.com/photo/40477476/) | [WebP](images/destination-40477476.webp) | 3840 × 2560 |
+| Kashi Gaya Prayag | [Original travel photograph](https://www.pexels.com/photo/36235763/) | [WebP](images/destination-36235763.webp) | 3067 × 4600 |
+| Kashi Gaya Prayag Chitrakoot | [Original travel photograph](https://www.pexels.com/photo/36402970/) | [WebP](images/destination-36402970.webp) | 1836 × 3264 |
+| Ayodhya Yatra | [Original travel photograph](https://www.pexels.com/photo/36478003/) | [WebP](images/destination-36478003.webp) | 3840 × 2880 |
+| Kashi Gaya Prayag Ayodhya | [Original travel photograph](https://www.pexels.com/photo/36478002/) | [WebP](images/destination-36478002.webp) | 3000 × 4000 |
+| Pushkar – Jaipur – Agra | [Original travel photograph](https://www.pexels.com/photo/36795132/) | [WebP](images/destination-36795132.webp) | 3840 × 2560 |
+| Jaipur – Udaipur – Jodhpur | [Original travel photograph](https://www.pexels.com/photo/30778279/) | [WebP](images/destination-30778279.webp) | 2268 × 4032 |
+| Jaipur – Jodhpur – Jaisalmer | [Original travel photograph](https://www.pexels.com/photo/36470709/) | [WebP](images/destination-36470709.webp) | 3450 × 4600 |
+| Mathura Vrindavan Agra | [Original travel photograph](https://www.pexels.com/photo/31626024/) | [WebP](images/destination-31626024.webp) | 3240 × 4320 |
+| Mathura Vrindavan | [Original travel photograph](https://www.pexels.com/photo/35960310/) | [WebP](images/destination-35960310.webp) | 3840 × 2166 |
+| Gangotri Gaumukh Tapovan Trek | [Original travel photograph](https://www.pexels.com/photo/7846474/) | [WebP](images/destination-7846474.webp) | 3840 × 2560 |
+| Dayara Bugyal Trek | [Original travel photograph](https://www.pexels.com/photo/30704261/) | [WebP](images/destination-30704261.webp) | 2268 × 4032 |
+| Nag Tibba Trek | [Original travel photograph](https://www.pexels.com/photo/29485267/) | [WebP](images/destination-29485267.webp) | 3840 × 2560 |
+| Har Ki Dun Trek | [Original travel photograph](https://www.pexels.com/photo/12532343/) | [WebP](images/destination-12532343.webp) | 3840 × 2559 |
+| Customised Tour Packages | [Original travel photograph](https://www.pexels.com/photo/37613726/) | [WebP](images/destination-37613726.webp) | 3840 × 2670 |
+
+The Jim Corbett forest photo is by Framesnlight, resized for the site under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Forest_-_Jim_Corbett.jpg)
+
+Rishikesh landscape fallback. [Source](https://www.pexels.com/photo/40263346/) · [Optimised WebP](images/destination-40263346.webp)
+
+Vrindavan regional gallery. [Source](https://www.pexels.com/photo/11969919/) · [Optimised WebP](images/destination-11969919.webp)
+
+The founder profile uses an AI-retouched version of the original Pankaj Porwal portrait. [Original](images/owner.png.webp) · [Retouched WebP](images/pankaj-porwal-studio.webp)

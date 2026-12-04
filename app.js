@@ -29,25 +29,26 @@ const whatsapp = message => 'https://wa.me/919837285788?text=' + encodeURICompon
 const imageUrl = name => photos[name]?.url || '';
 const image = (name, alt = '', loading = 'lazy') => {
   const photo=photos[name];
-  if(!photo) return '<div class="missing-photo">Image [CLIENT TO CONFIRM]</div>';
+  if(!photo) return '<div class="missing-photo" role="img" aria-label="Orange travel motif"><span aria-hidden="true">✧</span></div>';
   return `<img src="${photo.url}" alt="${escapeHtml(alt || photo.alt)}" width="${photo.width}" height="${photo.height}" style="--focal:${photo.focal || '50% 50%'}" loading="${loading}" ${photo.small ? `srcset="${photo.small} ${photo.smallWidth}w, ${photo.medium ? `${photo.medium} ${photo.mediumWidth}w, ` : ''}${photo.url} ${photo.width}w" sizes="${loading==='eager'?'(max-width: 700px) 96vw, 660px':'(max-width: 560px) 48vw, 330px'}"`: ''} ${loading==='eager'?'fetchpriority="high"':''}>`;
 };
 let activePath='/';
 const seenCardImages = new Set();
 function cardImage(name, alt = '') {
   const photo=photos[name];
-  if(!photo || seenCardImages.has(photo.identity || name)) return image(null);
+  if(!photo) return image('travel-fallback');
+  if(seenCardImages.has(photo.identity || name)) return image(null);
   seenCardImages.add(photo.identity || name);
   return image(name,alt);
 }
 const pageLabel=slug=>pageInfo[slug]?.name || 'Page not found';
 const navigationLink=slug=>`<a href="${slug}">${escapeHtml(pageLabel(slug))}</a>`;
 function renderNavigation() {
-  const mainSections=['/pilgrimage','/destinations','/retreats','/adventure'];
+  const mainSections=['/pilgrimage','/destinations','/retreats','/adventure','/travel-services'];
   nav.innerHTML='<div class="nav-entry"><a href="/">Home</a></div>'+navigation.filter(({slug})=>mainSections.includes(slug)).map(({slug,children})=>`
-    <div class="nav-entry">${navigationLink(slug)}${children.length ? `<details>
-    <summary aria-label="Show ${escapeHtml(pageLabel(slug))} pages">⌄</summary>
-    <div>${children.map(navigationLink).join('')}</div></details>` : ''}</div>`).join('');
+    <div class="nav-entry">${slug==='/travel-services'?'':navigationLink(slug)}${children.length ? `<details class="${slug==='/travel-services'?'services-dropdown':''}">
+    <summary aria-label="Show ${escapeHtml(pageLabel(slug))} pages">${slug==='/travel-services'? '<span>Services</span>':''}<span aria-hidden="true">⌄</span></summary>
+    <div>${slug==='/travel-services' ? navigationLink(slug) : ''}${children.map(navigationLink).join('')}</div></details>` : ''}</div>`).join('');
   const footer=document.querySelector('.footer-grid');
   if(footer) {
     footer.querySelectorAll('[data-footer-nav]').forEach(el=>el.remove());
@@ -118,7 +119,7 @@ const reviewSource = 'https://www.google.com/maps?cid=3042199637160566500';
 
 function founderAndJourney() {
   return `<section class="section wrap story" id="journey">
-    <figure class="founder reveal"><div class="founder-portrait">${image('owner.png','Pankaj Porwal, founder and proprietor of Sagar Tour & Travel')}</div><figcaption><strong>Pankaj Porwal</strong><span>Founder / Proprietor</span></figcaption></figure>
+    <figure class="founder reveal"><div class="founder-portrait">${image('owner-studio','Pankaj Porwal, founder and proprietor of Sagar Tour & Travel').replace('<img','<img class="studio-founder"')}</div><figcaption><strong>Pankaj Porwal</strong><span>Founder / Proprietor</span></figcaption></figure>
     <div class="story-copy reveal"><div class="eyebrow">Sagar Tour &amp; Travel</div><h2>Our journey</h2>
       <ol class="timeline">
         <li><span>2001</span><h3>Founded in Rishikesh</h3><p>Pankaj Porwal established Sagar Tour &amp; Travel in Rishikesh.</p></li>
@@ -135,14 +136,16 @@ function testimonials() {
       <p>Reviews shared by guests of Sagar Tour &amp; Travel.</p>
       <a class="text-link" href="${reviewSource}">Read the original reviews →</a>
     </div>
-    <div class="review-grid" aria-label="Traveller reviews">
+    <div class="testimonial-carousel" role="region" aria-label="Guest review slider">
+      <div class="testimonial-controls"><button type="button" class="btn outline" data-review-step="-1" aria-label="Previous review">←</button><span class="review-position" aria-live="polite">5 reviews</span><button type="button" class="btn outline" data-review-step="1" aria-label="Next review">→</button></div>
+      <div class="review-grid" tabindex="0" aria-label="Swipe or use the arrow keys to read reviews">
       ${reviews.map(review=>`<article class="review-card"><header><span class="review-initials" aria-hidden="true">${review.name.split(/\s+/).map(word=>word[0]).slice(0,2).join('')}</span>
-        <div><h3>${escapeHtml(review.name)}</h3><p>Rating: [CLIENT TO CONFIRM]</p></div></header>
-        <p class="review-trip">Trip: ${escapeHtml(review.trip || '[CLIENT TO CONFIRM]')}</p>
+        <div><h3>${escapeHtml(review.name)}</h3></div></header>
+        ${review.trip ? `<p class="review-trip">${escapeHtml(review.trip)}</p>`: ''}
         <blockquote>${escapeHtml(review.excerpt)}</blockquote>
         <details><summary>Read more on Google</summary><p>The original site shows this review excerpt. <a class="text-link" href="${reviewSource}" rel="noopener">Open Google reviews →</a></p></details>
       </article>`).join('')}
-    </div>
+    </div></div>
     <figure class="guest-film">
       <video controls playsinline preload="none" poster="/media/ganga.webp" src="/media/travel-film.mp4" aria-label="Travel highlights film with Ganga, evening aarti, rafting and outdoor yoga"></video>
       <figcaption><strong>Experience the journey</strong><span>Travel highlights · Ganga views, evening aarti, rafting and outdoor yoga</span></figcaption>
@@ -458,6 +461,7 @@ function tourPage(tour) {
       <div class="panel"><a class="crumb" href="${categoryLink(tour.cat)}">← ${labelFor(tour.cat)}</a>
       <h2 class="detail-heading">Trip details</h2><dl class="quick-facts"><div><dt>Package</dt><dd>${escapeHtml(tour.name)}</dd></div><div><dt>${tour.duration?'Duration':'Service'}</dt><dd>${escapeHtml(tour.duration || labelFor(tour.cat))}</dd></div></dl>
       ${tour.id===71 ? '<p class="image-note">Illustrative accommodation photograph. Ask our team about available hotels.</p>' : ''}
+      ${tour.photoNote ? `<p class="image-note">${escapeHtml(tour.photoNote)}</p>` : ''}
       ${packageContent(tour)}
       ${tour.cat==='Pilgrimage' ? '<p>Travel season and unavailable inclusion details: [CLIENT TO CONFIRM]. Confirm horse, pony or palki arrangements with the team.</p>' : ''}
       <div class="actions">
@@ -613,7 +617,7 @@ const regions = {
     group:'Mathura & Vrindavan',
     intro:'Explore pilgrimage options around Mathura and Vrindavan, with a separate listing that also includes Agra.',
     highlights:[['Mathura','Explore a pilgrimage town associated with Shri Krishna.'],['Vrindavan','Ask about the temple stops you would like to visit.'],['Agra extension','The catalogue lists a Mathura, Vrindavan and Agra combination.']],
-    tours:[37,38,32],photos:[],
+    tours:[37,38,32],photos:[['vrindavan-gallery','Prem Mandir in Vrindavan']],
     questions:[['Can I visit both towns on one trip?','The catalogue lists a combined Mathura and Vrindavan option. Share your dates to confirm the route.'],['Which temples are included?','The temple list, visit timings and inclusions are [CLIENT TO CONFIRM].']],
   },
 };
@@ -626,7 +630,7 @@ function regionPage(region) {
     <section><h2>Popular routes to explore</h2><p>Compare these options from our catalogue and enquire about your dates.</p>
     <ul class="region-tour-list">${popular.map(tour=>`<li><a href="#tour/${tour.id}">${escapeHtml(tour.name)} <span aria-hidden="true">→</span></a>${tour.duration ? `<small>${escapeHtml(tour.duration)}</small>`:''}</li>`).join('')}</ul></section>
     <section class="region-faq"><h2>Frequently asked questions</h2>${region.questions.map(([title,copy])=>`<details><summary>${escapeHtml(title)}</summary><p>${escapeHtml(copy)}</p></details>`).join('')}</section>
-    <section><h2>${escapeHtml(region.group)} gallery</h2>${region.photos.length ? `<div class="gallery-grid region-gallery">${region.photos.map(([name,caption])=>`<button type="button" class="gallery-photo" data-photo="${name}" data-caption="${escapeHtml(caption)}" aria-label="View ${escapeHtml(caption)}">${cardImage(name,caption)}</button>`).join('')}</div>`: `<p>Original photos for these destinations: [CLIENT TO CONFIRM].</p>`}<p><a class="text-link" href="#gallery">View the travel gallery →</a></p></section>
+    <section><h2>${escapeHtml(region.group)} gallery</h2>${region.photos.length ? `<div class="gallery-grid region-gallery">${region.photos.map(([name,caption])=>`<button type="button" class="gallery-photo" data-photo="${name}" data-caption="${escapeHtml(caption)}" aria-label="View ${escapeHtml(caption)}">${cardImage(name,caption)}</button>`).join('')}</div>`:''}<p><a class="text-link" href="#gallery">View the travel gallery →</a></p></section>
     <section class="region-cta"><h2>Plan a trip to ${escapeHtml(region.group)}</h2><p>Share your dates, departure city and the places you want to visit.</p><a class="btn primary" href="#enquire/${encodeURIComponent(region.group)}">Enquire about this trip →</a></section>
   </div>`;
 }
@@ -768,7 +772,32 @@ function offerHomepageEnquiry() {
   }
   showEnquiry('',true);
 }
+function moveReview(carousel, delta) {
+  const track=carousel.querySelector('.review-grid');
+  const first=track.firstElementChild;
+  const increment=first.offsetWidth+parseFloat(getComputedStyle(track).columnGap);
+  const max=Math.max(0,Math.round((track.scrollWidth-track.clientWidth)/increment));
+  const current=Math.round(track.scrollLeft/increment);
+  const next=(current+delta+max+1)%(max+1);
+  track.scrollTo({left:next*increment,behavior:reducedMotion.matches?'instant':'smooth'});
+}
+main.addEventListener('scroll',event=>{
+  if(!event.target.matches?.('.review-grid')) return;
+  const track=event.target;
+  const increment=track.firstElementChild.offsetWidth+parseFloat(getComputedStyle(track).columnGap);
+  const first=Math.round(track.scrollLeft/increment)+1;
+  const visible=Math.min(track.children.length,first+Math.max(1,Math.round(track.clientWidth/increment))-1);
+  track.closest('.testimonial-carousel').querySelector('.review-position').textContent=
+    first===visible ? `${first} of ${track.children.length}` : `${first}–${visible} of ${track.children.length}`;
+},true);
+main.addEventListener('keydown',event=>{
+  if(!event.target.matches('.review-grid') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  moveReview(event.target.closest('.testimonial-carousel'),event.key==='ArrowRight'?1:-1);
+});
 document.addEventListener('click',event=>{
+  const reviewButton=event.target.closest('[data-review-step]');
+  if(reviewButton) moveReview(reviewButton.closest('.testimonial-carousel'),Number(reviewButton.dataset.reviewStep));
   const photoButton=event.target.closest('[data-photo]');
   if(photoButton) {
     photoSelection=[...photoButton.closest('.gallery-grid,.certificate-grid,.package-thumbs').querySelectorAll('[data-photo]')].map(button=>({file:button.dataset.photo,caption:button.dataset.caption}));

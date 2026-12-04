@@ -81,7 +81,7 @@
 
 The original gallery and tour images were reviewed against their subjects. Cards use a fixed photo ratio, source-labelled focal positions and a page-wide check for duplicate image content. The same Haridwar panorama appeared in two source crops. The Uttarakhand page uses it once. Original gallery photographs from the same visit may show different groups or viewpoints.
 
-### Listings without a verified distinct original photo
+### Historical gaps in original-site photography
 
 | Listing | Existing page |
 | --- | --- |
@@ -108,7 +108,7 @@ The original gallery and tour images were reviewed against their subjects. Cards
 | Har Ki Dun Trek | [/tours/har-ki-dun-trek](https://rishikeshyatra.vercel.app/tours/har-ki-dun-trek) |
 | Customised Tour Packages | [/tours/customised-tour-packages](https://rishikeshyatra.vercel.app/tours/customised-tour-packages) |
 
-A neutral confirmation placeholder is used until the client provides an original photo for the listing. When a photo is already used by another card on the same page, the additional card never repeats it.
+The client subsequently requested external photographs for these listings. The current versions are documented in the [image manifest](IMAGE_MANIFEST.md). Duplicate card art is avoided.
 
 
 ## Travel-service photo update
@@ -118,3 +118,8 @@ The client requested new photographs for the flight, coach and hotel listings. E
 - Air Ticket uses a 3840 × 2560 export from a 6000 × 4000 original. A 1440 px and a 640 px variant reduce data use on smaller screens. [Source photograph](https://www.pexels.com/photo/passenger-airplane-taking-off-from-airport-runway-37848905/)
 - Bus Ticket uses a white passenger coach photograph. [Source photograph](https://www.pexels.com/photo/bus-parked-on-a-parking-lot-18029609/)
 - Hotel Booking Assistance uses an illustrative guest-room photograph. [Source photograph](https://www.pexels.com/photo/luxury-hotel-room-with-modern-interior-design-34672504/)
+
+
+## Orange and white site update
+
+All 73 tour listings now have individual photos. Regional destination and trekking imagery comes from Pexels and Wikimedia where original-site photographs were unavailable. The founder portrait is an ImageGen retouch of the original. Reviewer profiles retain initials because the five original reviews have no verified profile photographs.

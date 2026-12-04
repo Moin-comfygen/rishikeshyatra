@@ -13,5 +13,5 @@
 ## Client review addendum
 
 - [CLIENT TO CONFIRM] Verify the full review text, star rating and booked package for the five reviews. The original site displays excerpts, and names a departure city and trip length for one review. The redesign shows each available excerpt in full and links to Google for the original reviews.
-- [CLIENT TO CONFIRM] Send distinct original photos for the listings in the [image report](IMAGE_REPORT.md), including destination and route photos for Mathura and Vrindavan.
+- [CLIENT TO CONFIRM] Share approved reviewer photographs if the client wants profile pictures displayed. The current slider uses initials.
 - [CLIENT TO CONFIRM] Dates, itinerary details, inclusions and prices for the regional trip options without a published itinerary. No new rates or trip lengths were added.

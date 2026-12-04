@@ -21,3 +21,12 @@
 - Simplified the primary navigation and changed the header wordmark to Sagar Tour & Travel.
 - Replaced the inline homepage enquiry with a dismissible prompt after 20 seconds, capped at one per browser-tab session.
 - Redesigned the Rishikesh credentials band to highlight the company’s 2001 establishment.
+
+
+## Orange and white site update
+
+- Aligned the primary header and grouped bookable services under one Services dropdown.
+- Standardised interface backgrounds and accents to orange and white.
+- Replaced missing card imagery with sourced destination and travel photographs.
+- Made the five original guest reviews available in one accessible horizontal slider.
+- Added a high-resolution AI retouch of Pankaj Porwal’s original founder portrait.
