@@ -64,10 +64,6 @@ function breadcrumbs(path) {
 }
 const labelFor = key => collections.find(item => item.key === key)?.title || key;
 
-const brandLogo=document.getElementById('logo');
-brandLogo.src=imageUrl('logo.png');
-brandLogo.alt='';
-brandLogo.closest('a').setAttribute('aria-label','Sagar Tour & Travel home');
 renderNavigation();
 nav.addEventListener('toggle',event=>{
   if(event.target.tagName==='DETAILS' && event.target.open) nav.querySelectorAll('details[open]').forEach(el=>{if(el!==event.target)el.open=false;});
@@ -455,13 +451,15 @@ function packageContent(tour) {
 function tourPage(tour) {
   [tour.img,...tour.photos].forEach(name=>{if(photos[name])seenCardImages.add(photos[name].identity || name);});
   const onlineTicket = tour.cat === 'Ticketing' && tour.page;
+  const featuredPhoto = photos[tour.img];
   return heading(tour.name,tour.duration || tour.spec?.replaceAll('|',' · ') || labelFor(tour.cat)) +
     `<section class="wrap content"><div class="split"><div>
-      <div class="package-images">${image(tour.img, photos[tour.img]?.alt || tour.name, 'eager').replace('<img','<img class="detail-photo"')}${(tour.photos || []).length ? `<div class="package-thumbs">${tour.photos.map((file,i)=>`<button type="button" data-photo="${file}" data-caption="${escapeHtml(tour.name)} · Photo ${i+1}" aria-label="View package photo ${i+1}">${image(file,tour.name)}</button>`).join('')}</div>`:''}</div>
+      <div class="package-images${tour.spec ? ' is-vehicle' : ''}">${image(tour.img, photos[tour.img]?.alt || tour.name, 'eager').replace('<img','<img class="detail-photo"')}${(tour.photos || []).length ? `<div class="package-thumbs">${tour.photos.map((file,i)=>`<button type="button" data-photo="${file}" data-caption="${escapeHtml(tour.name)} · Photo ${i+1}" aria-label="View package photo ${i+1}">${image(file,tour.name)}</button>`).join('')}</div>`:''}</div>
       <div class="panel"><a class="crumb" href="${categoryLink(tour.cat)}">← ${labelFor(tour.cat)}</a>
       <h2 class="detail-heading">Trip details</h2><dl class="quick-facts"><div><dt>Package</dt><dd>${escapeHtml(tour.name)}</dd></div><div><dt>${tour.duration?'Duration':'Service'}</dt><dd>${escapeHtml(tour.duration || labelFor(tour.cat))}</dd></div></dl>
       ${tour.id===71 ? '<p class="image-note">Illustrative accommodation photograph. Ask our team about available hotels.</p>' : ''}
       ${tour.photoNote ? `<p class="image-note">${escapeHtml(tour.photoNote)}</p>` : ''}
+      ${featuredPhoto?.author ? `<p class="image-note">Photo by <a href="${escapeHtml(featuredPhoto.source)}" rel="noopener">${escapeHtml(featuredPhoto.author)}</a>, resized under <a href="${escapeHtml(featuredPhoto.license)}" rel="noopener">CC BY-SA 4.0</a>.</p>` : ''}
       ${packageContent(tour)}
       ${tour.cat==='Pilgrimage' ? '<p>Travel season and unavailable inclusion details: [CLIENT TO CONFIRM]. Confirm horse, pony or palki arrangements with the team.</p>' : ''}
       <div class="actions">

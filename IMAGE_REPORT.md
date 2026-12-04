@@ -123,3 +123,13 @@ The client requested new photographs for the flight, coach and hotel listings. E
 ## Orange and white site update
 
 All 73 tour listings now have individual photos. Regional destination and trekking imagery comes from Pexels and Wikimedia where original-site photographs were unavailable. The founder portrait is an ImageGen retouch of the original. Reviewer profiles retain initials because the five original reviews have no verified profile photographs.
+
+
+## Logo and service photography refresh
+
+- Reviewed all 73 listing images and compared 65 assets against the original client files.
+- Replaced 31 primary tour images with higher-detail photography of the same service or a featured stop. Restored 16 original files at the best available size, including package photos.
+- Retained the client’s fleet photos at their available dimensions for accurate vehicle identification and displayed them inside a contained frame.
+- Applied aligned image ratios, individual focal points for replacements and responsive WebP source sets. The original logo was redesigned using GPT Image, and its wordmark now stands on its own in the header.
+
+Some original files have no higher-resolution equivalent. Replacement and retained assets are documented by page in the [image manifest](IMAGE_MANIFEST.md).

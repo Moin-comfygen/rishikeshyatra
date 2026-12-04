@@ -30,3 +30,10 @@
 - Replaced missing card imagery with sourced destination and travel photographs.
 - Made the five original guest reviews available in one accessible horizontal slider.
 - Added a high-resolution AI retouch of Pankaj Porwal’s original founder portrait.
+
+
+## Header logo and service photography
+
+- Redesigned the supplied Sagar Tour & Travels logo and removed the duplicate header wordmark.
+- Reviewed all 73 service and tour images, replaced 31 primary images, and restored 16 source originals.
+- Standardised image crops and kept official fleet photos visible without cropping vehicle bodies.

@@ -237,3 +237,7 @@ The three service pages now use distinct photographs, documented in the [image m
 The refreshed header groups ticketing, transport, hotel booking and customised tours in one dropdown. The original five reviews appear in a single swipe- and keyboard-operable slider. All 73 individual tour pages have an image. Some trek illustrations depict representative Himalayan scenery, as marked on the relevant detail pages. Photographer links, dimensions and the founder portrait’s provenance are in the [image manifest](IMAGE_MANIFEST.md).
 
 The final browser scan passed on all 97 routes at 360, 390, 768, 1024 and 1440 px. It checked document titles, page overflow, duplicate card image URLs and package hero assignments. The Services dropdown, review slider controls and AI-retouched founder portrait were also exercised in Chromium.
+
+## Logo and service photography refresh
+
+All 97 routes passed the logo, image and responsive-layout checks at 360, 390, 768, 1024 and 1440 px. All 73 tour images loaded in the browser and matched their catalogue assignments. Fleet images maintained contained framing. The [image manifest](IMAGE_MANIFEST.md) gives each image decision, source, and its before-and-after dimensions.
