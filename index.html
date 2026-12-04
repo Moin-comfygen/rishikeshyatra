@@ -428,6 +428,62 @@ input,select,textarea{width:100%;background:#fffefa;color:var(--ink);border:1px 
 @media(max-width:600px){.hero-editorial{padding:1.8rem 0 1.1rem}.hero-inner{grid-template-columns:1fr;gap:.35rem}.hero-editorial .hero-copy{padding:0}.hero-editorial .hero-visual{height:270px}.hero-editorial h1{font-size:clamp(3.25rem,14vw,5rem)}.hero-editorial .media{inset:4% 18% 5%}.hero-photo{width:27%;height:34%}.photo-temple{left:6%}.photo-raft{right:5%}.hero-editorial .motion{right:16%}.hero-bottom{margin-top:.65rem}.collections{gap:10px}.collection,.collection:nth-child(-n+2){min-height:190px;padding:.7rem;border-radius:65px 65px 10px 10px}.collection:nth-child(2n){border-radius:9px 9px 50px 9px}.collection h3{font-size:1.98rem}.showcase-grid{gap:9px}.showcase-card{min-height:240px}.showcase-copy{padding:.7rem}.showcase-copy h3{font-size:1.8rem}.showcase-copy .btn{padding:.5rem .6rem;min-height:37px;font-size:.73rem}.story,.review-layout{grid-template-columns:1fr}.founder{width:min(100%,370px);margin:auto}.founder img{aspect-ratio:5/4}.review-text p{font-size:1.65rem}#review-content{min-height:auto}}
 @media(prefers-reduced-motion:reduce){.hero-editorial .hero-copy>*,.showcase-card{animation:none}.reveal-ready{opacity:1;transform:none}}
 
+:root{--ink:#18332e;--muted:#4c5b54;--paper:#faf8f1;--white:#fffef9;--line:#dedbd0;--accent:#ebc189;--green:#20483e}
+.topbar,.footer{background:#142c27}
+.btn.accent{background:var(--accent);color:#253328}
+.btn.accent:hover{background:#ffd39b}
+.hero-editorial{background:linear-gradient(120deg,#152e28,#234e42);padding:2.7rem 0 1.25rem}
+.hero-inner{gap:clamp(1rem,5vw,4.5rem)}
+.hero-editorial .hero-visual{height:clamp(325px,32vw,460px)}
+.hero-editorial .hero-visual::before{display:none}
+.hero-editorial .media{inset:0;border:0;border-radius:5px 62px 5px 5px;box-shadow:none}
+.hero-editorial .media::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#10241d90)}
+.hero-location{position:absolute;left:1rem;bottom:1rem;color:white;font-size:.82rem}
+.hero-editorial .motion{right:.8rem;bottom:.8rem}
+.home-index{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.home-index a{background:var(--white);border:1px solid var(--line);border-radius:30px;padding:.43rem .75rem;font-size:.8rem;font-weight:700}
+.home-index a:hover{background:#eee9db;text-decoration:none}
+.guide-section{padding-block:clamp(2.9rem,5.6vw,5.2rem)}
+.guide-section + .guide-section{border-top:1px solid var(--line);padding-top:clamp(2.9rem,5.6vw,5.2rem)}
+.guide-head{border-bottom:1px solid var(--line);padding-bottom:1rem}
+.guide-head h2{margin:0;font-size:clamp(2.8rem,5.1vw,5.2rem)}
+.guide-head p{margin-top:.48rem}
+.guide-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.guide-grid .card h3{font-size:clamp(1.65rem,2.4vw,2.48rem);margin:.33rem 0 .53rem}
+.guide-grid .card-body{padding:1rem}
+.guide-grid .card p{font-size:.88rem}
+.guide-grid .card .btn{padding:.48rem .66rem;min-height:36px;font-size:.77rem}
+.guide-grid .card .actions{justify-content:space-between;gap:.55rem}
+.guide-grid .card .text-link{font-size:.79rem}
+.group-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;margin-bottom:.8rem}
+.group-head h3{font-size:clamp(2.1rem,3.5vw,3.55rem)}
+.group-head p{font-size:.92rem}
+.package-group + .package-group{margin-top:2.4rem}
+.guide-band{background:#efede3}
+.destination-grid,.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.destination-card,.service-card{border:1px solid var(--line);border-radius:10px;background:var(--white);overflow:hidden;display:flex;flex-direction:column}
+.destination-card:hover,.service-card:hover{outline:1px solid #ab7b45}
+.destination-card img,.service-card img{aspect-ratio:16/10;object-fit:cover}
+.destination-card div,.service-card div{padding:1rem;flex:1;display:flex;flex-direction:column}
+.destination-card h3,.service-card h3{font-size:clamp(1.7rem,2.6vw,2.7rem);margin-bottom:.45rem}
+.destination-card p{font-size:.9rem;margin:.1rem 0 .8rem}
+.destination-card span,.service-card span{color:#235647;font-size:.8rem;font-weight:700;margin-top:auto}
+.services-band{background:#203c34;color:#fff5e5}
+.services-band .guide-head{border-color:#b4bead72}
+.services-band .guide-head p{color:#f0e9d4}
+.service-card{color:var(--ink)}
+.service-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem}
+.service-actions .outline{color:white;border-color:#fff9}
+.service-actions .outline:hover{background:#ffffff20}
+.support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.support-grid article{border:1px solid var(--line);border-top:3px solid #aa8152;background:var(--white);padding:1.2rem;border-radius:8px}
+.support-grid h3{font-size:clamp(1.7rem,2.5vw,2.4rem);margin-bottom:.65rem}
+.support-grid p{font-size:.9rem}
+.guide-section + .story{padding-top:2rem}
+@media(max-width:1000px){.guide-grid,.destination-grid,.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero-editorial{padding:1.5rem 0 1rem}.hero-editorial .hero-visual{height:235px;margin-top:1rem}.hero-editorial .media{border-radius:4px 38px 4px 4px}.home-index{gap:.4rem}.home-index a{font-size:.75rem;padding:.33rem .55rem}.guide-grid .card-body,.destination-card div,.service-card div{padding:.67rem}.guide-grid .card p,.destination-card p{font-size:.83rem}.group-head{display:block}.support-grid{grid-template-columns:1fr}.guide-grid .card .actions{align-items:flex-start;flex-direction:column}}
+@media(max-width:360px){.guide-grid,.destination-grid,.service-grid{grid-template-columns:1fr}}
+
 </style>
 <!-- Homepage footage: https://www.pexels.com/video/river-in-town-among-hills-13956161/ -->
 </head>
@@ -443,9 +499,9 @@ input,select,textarea{width:100%;background:#fffefa;color:var(--ink);border:1px 
 <main id="main" tabindex="-1"></main>
 <footer class="footer"><div class="wrap">
   <div class="footer-grid">
-    <div><h3>Sagar Tour &amp; Travel</h3><address>89 Bharat Sadhu Samaj, Swargashram<br>Rishikesh, Uttarakhand 249304, India</address><a href="tel:+919837285788">+91 98372 85788</a><a href="mailto:sagartour@rishikeshyatra.com">sagartour@rishikeshyatra.com</a></div>
+    <div><h3>Sagar Tour &amp; Travel</h3><address>89 Bharat Sadhu Samaj, Swargashram<br>Rishikesh, Uttarakhand 249304, India</address><a href="tel:+919837285788">+91 98372 85788</a><a href="tel:+919411345788">+91 94113 45788</a><a href="tel:+911352972788">+91 135 297 2788</a><a href="mailto:sagartour@rishikeshyatra.com">sagartour@rishikeshyatra.com</a><a href="mailto:sagartoursrishikesh@gmail.com">sagartoursrishikesh@gmail.com</a></div>
     <div><h3>Explore</h3><a href="#category/Pilgrimage">Pilgrimage packages</a><a href="#category/Destinations">Destination tours</a><a href="#category/Retreats">Retreats</a><a href="#category/Adventure">Adventure tours</a></div>
-    <div><h3>Travel services</h3><a href="#category/Cab%20%26%20Coach">Cab &amp; coach</a><a href="#category/Ticketing">Air, train &amp; bus tickets</a><a href="#about">Our journey</a><a href="#contact">Contact us</a><a href="https://rzp.io/l/854K7Qher">Pay via Razorpay →</a></div>
+    <div><h3>Travel services</h3><a href="#category/Cab%20%26%20Coach">Cab &amp; coach</a><a href="#category/Ticketing">Air, train &amp; bus tickets</a><a href="#about">Our journey</a><a href="#contact">Contact us</a><a href="https://wa.me/919837285788">WhatsApp</a><a href="https://www.facebook.com/sagartoursrishikesh">Facebook</a><a href="https://www.instagram.com/sagartourandtravelsrishikesh/">Instagram</a><a href="https://rzp.io/l/854K7Qher">Pay via Razorpay →</a></div>
   </div>
   <div class="legal"><span>© Sagar Tour &amp; Travel</span><a href="https://www.rishikeshyatra.com/privacy-policy.php">Privacy</a><a href="https://www.rishikeshyatra.com/terms-and-conditions.php">Terms</a><a href="https://www.rishikeshyatra.com/refund-policy.php">Refunds</a></div>
 </div></footer>
@@ -472,7 +528,7 @@ const collections = [
   {key:'Ticketing', title:'Ticketing', description:'Air, train & bus bookings', photo:'plane.webp'},
 ];
 const scenes = [
-  {label:'Rishikesh', headline:'Follow the Ganga.<br><em>Find your journey.</em>', description:'Pilgrimages, Himalayan adventures and quiet retreats, planned by a local team in Rishikesh.', image:'ganga-poster', category:'', action:'Explore journeys', credit:'Rishikesh · Uttarakhand'},
+  {label:'Rishikesh', headline:'Follow the Ganga.<br><em>Find your journey.</em>', description:'Char Dham pilgrimages, Ganga rafting, yoga retreats and travel across India with Sagar Tour & Travel, based in Rishikesh since 2001.', image:'ganga-poster', category:'', action:'Explore journeys', credit:'Rishikesh · Uttarakhand'},
   {label:'Pilgrimage', headline:'Along the paths<br><em>of pilgrimage.</em>', description:'Explore Char Dham, Do Dham and Ek Dham itineraries through the Garhwal Himalayas.', image:'slide3.jpg', category:'Pilgrimage', action:'Explore pilgrimages', credit:'Kedarnath · Uttarakhand'},
   {label:'Adventure', headline:'Take to<br><em>the river.</em>', description:'Raft the Ganga, camp by the river or head into the mountains on a trek.', image:'adventure5.jpg', category:'Adventure', action:'See adventure tours', credit:'Ganga rafting · Rishikesh'},
   {label:'Retreats', headline:'Make time<br><em>for stillness.</em>', description:'Find yoga and spiritual retreats in Rishikesh, Gangotri and Varanasi.', image:'slide4.jpg', category:'Retreats', action:'Discover retreats', credit:'Yoga & spiritual retreats'},
@@ -502,18 +558,20 @@ function searchForm(query = '', category = '') {
   </form>`;
 }
 
-function card(tour) {
+function card(tour, onHome = false) {
   const detail = '#tour/' + tour.id;
   return `<article class="card ${tour.spec ? 'vehicle' : ''}">
     <a class="card-media" href="${detail}" tabindex="-1" aria-hidden="true">${image(tour.img)}</a>
     <div class="card-body">
       <div class="meta">${escapeHtml(tour.duration || tour.spec?.replaceAll('|',' · ') || tour.group || labelFor(tour.cat))}</div>
       <h3><a href="${detail}">${escapeHtml(tour.name)}</a></h3>
-      <div class="actions"><a class="text-link" href="${detail}">View details <span aria-hidden="true">→</span></a></div>
+      ${onHome && homeDescriptions[tour.id] ? `<p>${escapeHtml(homeDescriptions[tour.id])}</p>` : ''}
+      <div class="actions"><a class="text-link" href="${detail}" aria-label="View details for ${escapeHtml(tour.name)}">View details <span aria-hidden="true">→</span></a>
+      ${onHome ? `<a class="btn outline" href="#enquire/${encodeURIComponent(tour.name)}" aria-label="Book ${escapeHtml(tour.name)}">Book now</a>` : ''}</div>
     </div>
   </article>`;
 }
-const grid = items => `<div class="grid">${items.map(card).join('')}</div>`;
+const grid = (items, onHome = false) => `<div class="grid ${onHome ? 'guide-grid' : ''}">${items.map(tour => card(tour, onHome)).join('')}</div>`;
 const heading = (title, intro = '') => `<div class="page-head wrap"><a class="crumb" href="#home">← Home</a><h1>${escapeHtml(title)}</h1>${intro ? `<p>${escapeHtml(intro)}</p>` : ''}</div>`;
 const reviews = [
   {name:'Michael Stoeger', excerpt:'The Sagar Tours team helped with repeated trips around Uttarakhand and transfers to and from Delhi.', image:'destination1.jpg', place:'Uttarakhand'},
@@ -539,7 +597,7 @@ function founderAndJourney() {
 }
 
 function testimonials() {
-  return `<section class="reviews-band"><div class="wrap section review-layout">
+  return `<section class="reviews-band" id="reviews"><div class="wrap section review-layout">
     <div class="reveal"><div class="eyebrow">Guest experiences</div><h2>What travellers say</h2>
       <p>Reviews shared by guests of Sagar Tour &amp; Travel.</p>
       <a class="text-link" href="${reviewSource}">Read the original reviews →</a>
@@ -558,28 +616,101 @@ function selectReview(index) {
   document.getElementById('review-count').textContent = `${currentReview+1} / ${reviews.length}`;
 }
 
-const featuredTabs = [
-  {label:'Featured', ids:[0, 9, 39, 51, 49, 18]},
-  {label:'Pilgrimage', key:'Pilgrimage'},
-  {label:'Adventure', key:'Adventure'},
-  {label:'Retreats', key:'Retreats'},
-  {label:'Destinations', key:'Destinations'},
+const homeLinks = [
+  ['pilgrimages','Pilgrimages'],['destinations','Destinations'],['retreats','Retreats'],
+  ['adventure','Rafting & camping'],['trekking','Trekking'],['travel-services','Tickets & transport'],
+  ['journey','Our journey'],['reviews','Reviews'],
 ];
-function featuredCards(index) {
-  const tab = featuredTabs[index];
-  const items = tab.ids ? tab.ids.map(id => tours.find(t => t.id === id)) : tours.filter(t => t.cat === tab.key).slice(0,6);
-  main.querySelectorAll('[data-feature]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.feature) === index)));
-  document.getElementById('featured-cards').innerHTML = items.map(tour => `<article class="showcase-card">
-    ${image(tour.img)}<div class="showcase-copy"><span>${escapeHtml(tour.duration || labelFor(tour.cat))}</span><h3>${escapeHtml(tour.name)}</h3><a class="btn accent" href="#tour/${tour.id}" aria-label="View ${escapeHtml(tour.name)}">View tour →</a></div>
-    </article>`).join('');
+
+const homeDescriptions = [
+  ...Array(8).fill('Visit Yamunotri, Gangotri, Kedarnath and Badrinath on one pilgrimage.'),
+  'Combine the Char Dham pilgrimage with a visit to Hemkund Sahib.',
+  'Visit Kedarnath and Badrinath on a pilgrimage from Rishikesh.',
+  'Travel to the sacred sites of Yamunotri and Gangotri from Rishikesh.',
+  'Combine a visit to the source of the Ganga with Badrinath Dham.',
+  'Visit Kedarnath and Badrinath with helicopter travel.',
+  'A dedicated pilgrimage from Rishikesh to Kedarnath Dham.',
+  'A dedicated pilgrimage from Rishikesh to Badrinath Dham.',
+  'Visit Yamunotri Temple near the source of the Yamuna.',
+  'Visit Gangotri Temple in the upper Bhagirathi valley.',
+];
+Object.assign(homeDescriptions,{
+  39:'A Rishikesh retreat centred on yoga and meditation.',
+  40:'A seven-day Osho silent meditation retreat with forest walks and time by the Ganga.',
+  41:'A spiritual retreat in the Himalayan setting of Gangotri.',
+  42:'A retreat in Varanasi, with its riverside ghats and temples.',
+  51:'Compare Ganga rafting routes from Brahmapuri, Shivpuri, Marine Drive and Kaudiyala.',
+  52:'An overnight camping option in Rishikesh.',
+  53:'Spend two nights at a Rishikesh campsite. Ask about Camp Roller Coaster and Shivpuri options.',
+  54:'Combine a Rishikesh camping stay with river rafting.',
+});
+
+const pickTours = ids => ids.map(id => tours.find(tour => tour.id === id));
+const sectionHead = (title, summary, link = '', label = '') => `<div class="sectionhead guide-head">
+  <div><h2>${title}</h2><p>${summary}</p></div>${link ? `<a class="text-link" href="${link}">${label} →</a>` : ''}</div>`;
+
+function pilgrimages() {
+  const groups = [
+    ['Char Dham Yatra', 'Four sacred shrines, with departures from eight cities.', [1,2,0,3,4,5,6,7,8]],
+    ['Do Dham Yatra', 'Two-shrine pilgrimages, including a helicopter option.', [9,10,11,12]],
+    ['Ek Dham Yatra', 'Single-shrine pilgrimages from Rishikesh.', [13,14,15,16]],
+  ];
+  return `<section class="section wrap guide-section" id="pilgrimages">
+    ${sectionHead('Pilgrimage packages','Compare routes, departure cities and trip durations in the Garhwal Himalayas.', categoryLink('Pilgrimage'),'All pilgrimages')}
+    ${groups.map(([title, summary, ids]) => `<div class="package-group"><div class="group-head"><h3>${title}</h3><p>${summary}</p></div>${grid(pickTours(ids), true)}</div>`).join('')}
+  </section>`;
 }
+
+function destinations() {
+  const places = [
+    ['Uttarakhand','Rishikesh, Haridwar, Mussoorie, Dehradun, Nainital, Jim Corbett, Chopta and Auli.','destination1.jpg','Uttarakhand'],
+    ['Varanasi','Kashi Darshan and combined pilgrimages through Prayagraj, Gaya and Ayodhya.','destination2.jpg','Varanasi & Ayodhya'],
+    ['Rajasthan','Jaipur, Udaipur, Jodhpur, Jaisalmer and Pushkar itineraries.','destinatio3.jpg','Rajasthan & Agra'],
+    ['Agra','Combine Agra with Delhi and Jaipur, Pushkar and Jaipur, or Mathura and Vrindavan.','destination4.jpg','Agra'],
+  ];
+  return `<section class="guide-band" id="destinations"><div class="section wrap guide-section">
+    ${sectionHead('Popular destinations','Explore our Uttarakhand, heritage and pilgrimage circuits.',categoryLink('Destinations'),'All destinations')}
+    <div class="destination-grid">${places.map(([title,summary,photo,query]) => `<a class="destination-card" href="#search/${encodeURIComponent(query)}/Destinations">
+      ${image(photo)}<div><h3>${title}</h3><p>${summary}</p><span>Explore tours →</span></div></a>`).join('')}</div>
+  </div></section>`;
+}
+
+function homeTourSection(id, title, summary, ids, category, linkLabel) {
+  return `<section class="section wrap guide-section" id="${id}">
+    ${sectionHead(title,summary,categoryLink(category),linkLabel)}
+    ${grid(pickTours(ids), true)}
+  </section>`;
+}
+
+function travelServices() {
+  return `<section class="services-band" id="travel-services"><div class="section wrap guide-section">
+    ${sectionHead('Tickets, cabs & coaches','Book your onward travel or arrange a private transfer for your group.')}
+    <div class="service-grid">
+      ${pickTours([68,69,70]).map(tour => `<a class="service-card" href="${client+tour.page}">
+        ${image(tour.img)}<div><h3>${escapeHtml(tour.name)}</h3><span>Open booking form →</span></div></a>`).join('')}
+      <a class="service-card" href="${categoryLink('Cab & Coach')}">${image('fleetcars.jpg')}<div><h3>Cab &amp; coach hire</h3><span>Compare vehicles &amp; seating →</span></div></a>
+    </div>
+    <div class="service-actions"><a class="btn outline" href="#tour/71">Ask about hotels →</a><a class="btn outline" href="https://rzp.io/l/854K7Qher">Pay via Razorpay →</a></div>
+  </div></section>`;
+}
+
+function travelSupport() {
+  return `<section class="section wrap guide-section">
+    ${sectionHead('Why travel with Sagar Tour &amp; Travel?','A Rishikesh-based team to help you plan and travel.')}
+    <div class="support-grid">
+      <article><h3>Experienced team and drivers</h3><p>Get local help with routes, transfers and travel arrangements.</p></article>
+      <article><h3>Options for your budget</h3><p>Compare packages and ask for a quote based on your itinerary and group size.</p></article>
+      <article><h3>24/7 phone support</h3><p>Call <a class="text-link" href="tel:+919837285788">+91 98372 85788</a> for help with a booking or an issue during your trip.</p></article>
+    </div>
+  </section>`;
+}
+
 function home() {
   return `<section class="hero hero-editorial" aria-label="Featured journeys">
     <div class="hero-inner wrap">
       <div class="hero-copy" id="hero-copy" aria-live="polite"></div>
       <div class="hero-visual"><div class="media" id="hero-media" aria-hidden="true"></div>
-        <div class="hero-photo photo-temple">${image('package5.jpg','Kedarnath Temple','eager')}</div>
-        <div class="hero-photo photo-raft">${image('adventure5.jpg','Rafting on the Ganga','eager')}</div>
+        <span class="hero-location">Ganga River · Rishikesh</span>
         <button type="button" class="motion" id="motion" hidden>Pause video</button>
       </div>
     </div>
@@ -588,18 +719,16 @@ function home() {
     </div></div>
   </section>
   <div class="wrap search-shell">${searchForm()}</div>
-  <section class="section wrap" id="journeys">
-    <div class="center-head reveal"><div class="eyebrow">Explore Rishikesh &amp; beyond</div><h2>Find your kind of journey</h2></div>
-    <div class="collections">${collections.map(item => `<a class="collection reveal" href="${categoryLink(item.key)}">
-      ${image(item.photo)}<div><h3>${item.title}</h3><p>${item.description}</p></div><span class="arrow" aria-hidden="true">→</span>
-    </a>`).join('')}</div>
-  </section>
-  <section class="section showcase-section"><div class="wrap">
-    <div class="center-head reveal"><div class="eyebrow">Tour packages</div><h2>Choose your next trip</h2>
-    <div class="feature-tabs" aria-label="Filter featured tours">${featuredTabs.map((tab,index) => `<button type="button" data-feature="${index}" aria-pressed="${index===0}">${tab.label}</button>`).join('')}</div></div>
-    <div class="showcase-grid" id="featured-cards" aria-live="polite"></div>
-    <div class="showcase-footer"><a class="btn outline" href="#search">Browse all trips →</a></div>
-  </div></section>
+  <nav class="wrap home-index" id="journeys" aria-label="On this page">
+    ${homeLinks.map(([id,title]) => `<a href="#${id}">${title}</a>`).join('')}
+  </nav>
+  ${pilgrimages()}
+  ${destinations()}
+  ${homeTourSection('retreats','Retreat programs','Yoga and spiritual retreats in Rishikesh, Gangotri and Varanasi.',[39,40,41,42],'Retreats','All retreats')}
+  ${homeTourSection('adventure','Rafting and camping','Ganga rafting, overnight camps and combined adventure packages.',[51,52,53,54],'Adventure','All adventure tours')}
+  ${homeTourSection('trekking','Trekking packages','Himalayan trails from the Valley of Flowers to Gaumukh and Panch Kedar.',[46,44,47,45,43,48,49,50],'Adventure','All adventure tours')}
+  ${travelServices()}
+  ${travelSupport()}
   ${founderAndJourney()}
   ${testimonials()}
   <section class="invite-banner">
@@ -712,7 +841,13 @@ function contacts() {
 }
 function route() {
   const hash = location.hash.slice(1) || 'home';
-  if (hash === 'main' || hash === 'journeys') return;
+  if (hash === 'main' && main.firstElementChild) return;
+  const homeAnchor = hash === 'journeys' || homeLinks.some(([id]) => id === hash);
+  const section = homeAnchor && document.getElementById(hash);
+  if (section && main.querySelector('.hero-editorial')) {
+    section.scrollIntoView();
+    return;
+  }
   const [page, first = '', second = ''] = hash.split('/').map(part => {
     try { return decodeURIComponent(part); } catch { return part; }
   });
@@ -724,10 +859,9 @@ function route() {
     if (link.hash === location.hash || (category && link.hash === categoryLink(category))) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  if (page === 'home' || page === 'gallery') {
+  if (page === 'home' || page === 'gallery' || page === 'main' || homeAnchor) {
     main.innerHTML = home();
     selectScene(0);
-    featuredCards(0);
     selectReview(0);
   } else if (page === 'category' || page === 'search') {
     const known = collections.some(item => item.key === category) ? category : '';
@@ -743,14 +877,13 @@ function route() {
     const policies = {privacy:'privacy-policy.php',terms:'terms-and-conditions.php',refund:'refund-policy.php'};
     main.innerHTML = policies[page] ? heading('Travel policies') + `<div class="wrap content"><a class="btn" href="${client+policies[page]}">Read the current policy →</a></div>` : heading('Page not found');
   }
-  window.scrollTo({top:0,behavior:'instant'});
+  if (homeAnchor) document.getElementById(hash)?.scrollIntoView();
+  else window.scrollTo({top:0,behavior:'instant'});
   observeReveals();
 }
 main.addEventListener('click', event => {
   const scene = event.target.closest('[data-scene]');
   if (scene) selectScene(Number(scene.dataset.scene));
-  const tab = event.target.closest('[data-feature]');
-  if (tab) featuredCards(Number(tab.dataset.feature));
   const review = event.target.closest('[data-review]');
   if (review) selectReview(currentReview + Number(review.dataset.review));
   if (event.target.closest('#print')) window.print();
