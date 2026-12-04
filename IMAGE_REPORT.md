@@ -75,3 +75,38 @@
 - [images/gallery9.jpg](https://www.rishikeshyatra.com/images/gallery9.jpg)
 - [images/home-bg.jpg](https://www.rishikeshyatra.com/images/home-bg.jpg)
 - [images/loading.gif](https://www.rishikeshyatra.com/images/loading.gif)
+
+
+## Client review addendum
+
+The original gallery and tour images were reviewed against their subjects. Cards use a fixed photo ratio, source-labelled focal positions and a page-wide check for duplicate image content. The same Haridwar panorama appeared in two source crops. The Uttarakhand page uses it once. Original gallery photographs from the same visit may show different groups or viewpoints.
+
+### Listings without a verified distinct original photo
+
+| Listing | Existing page |
+| --- | --- |
+| Dehradun | [/tours/dehradun](https://rishikeshyatra.vercel.app/tours/dehradun) |
+| Mussoorie | [/tours/mussoorie](https://rishikeshyatra.vercel.app/tours/mussoorie) |
+| Jim Corbett | [/tours/jim-corbett](https://rishikeshyatra.vercel.app/tours/jim-corbett) |
+| Nainital | [/tours/nainital](https://rishikeshyatra.vercel.app/tours/nainital) |
+| Chopta | [/tours/chopta](https://rishikeshyatra.vercel.app/tours/chopta) |
+| Auli | [/tours/auli](https://rishikeshyatra.vercel.app/tours/auli) |
+| Kashi / Prayag Yatra | [/tours/kashi-prayag-yatra](https://rishikeshyatra.vercel.app/tours/kashi-prayag-yatra) |
+| Kashi Dwadash Jyotirling | [/tours/kashi-dwadash-jyotirling](https://rishikeshyatra.vercel.app/tours/kashi-dwadash-jyotirling) |
+| Kashi Gaya Prayag | [/tours/kashi-gaya-prayag](https://rishikeshyatra.vercel.app/tours/kashi-gaya-prayag) |
+| Kashi Gaya Prayag Chitrakoot | [/tours/kashi-gaya-prayag-chitrakoot](https://rishikeshyatra.vercel.app/tours/kashi-gaya-prayag-chitrakoot) |
+| Ayodhya Yatra | [/tours/ayodhya-yatra](https://rishikeshyatra.vercel.app/tours/ayodhya-yatra) |
+| Kashi Gaya Prayag Ayodhya | [/tours/kashi-gaya-prayag-ayodhya](https://rishikeshyatra.vercel.app/tours/kashi-gaya-prayag-ayodhya) |
+| Pushkar – Jaipur – Agra | [/tours/pushkar-jaipur-agra](https://rishikeshyatra.vercel.app/tours/pushkar-jaipur-agra) |
+| Jaipur – Udaipur – Jodhpur | [/tours/jaipur-udaipur-jodhpur](https://rishikeshyatra.vercel.app/tours/jaipur-udaipur-jodhpur) |
+| Jaipur – Jodhpur – Jaisalmer | [/tours/jaipur-jodhpur-jaisalmer](https://rishikeshyatra.vercel.app/tours/jaipur-jodhpur-jaisalmer) |
+| Mathura Vrindavan Agra | [/tours/mathura-vrindavan-agra](https://rishikeshyatra.vercel.app/tours/mathura-vrindavan-agra) |
+| Mathura Vrindavan | [/tours/mathura-vrindavan](https://rishikeshyatra.vercel.app/tours/mathura-vrindavan) |
+| Gangotri Gaumukh Tapovan Trek | [/tours/gangotri-gaumukh-tapovan-trek](https://rishikeshyatra.vercel.app/tours/gangotri-gaumukh-tapovan-trek) |
+| Dayara Bugyal Trek | [/tours/dayara-bugyal-trek](https://rishikeshyatra.vercel.app/tours/dayara-bugyal-trek) |
+| Nag Tibba Trek | [/tours/nag-tibba-trek](https://rishikeshyatra.vercel.app/tours/nag-tibba-trek) |
+| Har Ki Dun Trek | [/tours/har-ki-dun-trek](https://rishikeshyatra.vercel.app/tours/har-ki-dun-trek) |
+| Hotel Booking Assistance | [/tours/hotel-booking-assistance](https://rishikeshyatra.vercel.app/tours/hotel-booking-assistance) |
+| Customised Tour Packages | [/tours/customised-tour-packages](https://rishikeshyatra.vercel.app/tours/customised-tour-packages) |
+
+A neutral confirmation placeholder is used until the client provides an original photo for the listing. When a photo is already used by another card on the same page, the additional card never repeats it.

@@ -159,3 +159,17 @@ Original-site photos and badges mapped to local WebP files. The existing hero an
 | [yamunotri-gangotri2.jpg](https://www.rishikeshyatra.com/images/yamunotri-gangotri2.jpg) | [/images/yamunotri-gangotri2.jpg.webp](images/yamunotri-gangotri2.jpg.webp) · [/images/yamunotri-gangotri2.jpg-480.webp](images/yamunotri-gangotri2.jpg-480.webp) | [Rishikesh to Char Dham Yatra ](https://rishikeshyatra.vercel.app/tours/rishikesh-to-char-dham-yatra), [Dehradun to Char Dham Yatra ](https://rishikeshyatra.vercel.app/tours/dehradun-to-char-dham-yatra), [Haridwar to Char Dham Yatra ](https://rishikeshyatra.vercel.app/tours/haridwar-to-char-dham-yatra), [Delhi to Char Dham Yatra ](https://rishikeshyatra.vercel.app/tours/delhi-to-char-dham-yatra), [Bangalore to Char Dham Yatra ](https://rishikeshyatra.vercel.app/tours/bangalore-to-char-dham-yatra), [Mumbai to Char Dham Yatra ](https://rishikeshyatra.vercel.app/tours/mumbai-to-char-dham-yatra), [Hyderabad to Char Dham Yatra ](https://rishikeshyatra.vercel.app/tours/hyderabad-to-char-dham-yatra), [Char Dham with Hemkund Sahib ](https://rishikeshyatra.vercel.app/tours/char-dham-with-hemkund-sahib), [Yamunotri & Gangotri Yatra ](https://rishikeshyatra.vercel.app/tours/yamunotri-gangotri-yatra), [Gangotri & Badrinath Yatra ](https://rishikeshyatra.vercel.app/tours/gangotri-badrinath-yatra) |
 | [yamunotri-kedarnath.jpg](https://www.rishikeshyatra.com/images/yamunotri-kedarnath.jpg) | [/images/yamunotri-kedarnath.jpg.webp](images/yamunotri-kedarnath.jpg.webp) | [Kedarnath & Badrinath by helicopter Yatra ](https://rishikeshyatra.vercel.app/tours/kedarnath-badrinath-by-helicopter-yatra) |
 | [zest.png](https://www.rishikeshyatra.com/images/zest.png) | [/images/zest.png.webp](images/zest.png.webp) | [Tata Zest ](https://rishikeshyatra.vercel.app/tours/tata-zest) |
+
+
+## Client review addendum
+
+| Source image | Local rendition | Usage |
+| --- | --- | --- |
+| [haridwar-about.jpg](https://www.rishikeshyatra.com/images/haridwar-about.jpg) | [images/haridwar-about.jpg.webp](images/haridwar-about.jpg.webp) | Haridwar destination card |
+| [rishikesh-about.jpg](https://www.rishikeshyatra.com/images/rishikesh-about.jpg) | [images/rishikesh-about.jpg.webp](images/rishikesh-about.jpg.webp) | Rishikesh destination card |
+| [gallery30.jpg](https://www.rishikeshyatra.com/images/gallery30.jpg) | [images/gallery30.jpg.webp](images/gallery30.jpg.webp) | Delhi–Agra–Jaipur route |
+| [gallery15.jpg](https://www.rishikeshyatra.com/images/gallery15.jpg) | [images/gallery15.jpg.webp](images/gallery15.jpg.webp) | Agra destination or regional gallery |
+| [car-slide1.png](https://www.rishikeshyatra.com/images/car-slide1.png) | [images/car-slide1.png.webp](images/car-slide1.png.webp) | Home cab and coach category |
+| [air-ticket-bg.jpg](https://www.rishikeshyatra.com/images/air-ticket-bg.jpg) | [images/air-ticket-bg.jpg.webp](images/air-ticket-bg.jpg.webp) | Home ticketing and service gallery |
+| [rafting-inner.jpg](https://www.rishikeshyatra.com/images/rafting-inner.jpg) | [images/rafting-inner.jpg.webp](images/rafting-inner.jpg.webp) | Home adventure category |
+| [kedarnath-inner.jpg](https://www.rishikeshyatra.com/images/kedarnath-inner.jpg) | [images/kedarnath-inner.jpg.webp](images/kedarnath-inner.jpg.webp) | Kedarnath Yatra card and package |

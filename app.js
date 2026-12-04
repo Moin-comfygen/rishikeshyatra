@@ -1,4 +1,4 @@
-const { tours, sourcePages, photos, gallery, routePaths, pathRoutes, pageInfo } = window.siteData;
+const { tours, sourcePages, photos, gallery, routePaths, pathRoutes, pageInfo, navigation, footerNavigation } = window.siteData;
 const main = document.getElementById('main');
 const nav = document.getElementById('nav');
 const menu = document.getElementById('menu');
@@ -8,11 +8,11 @@ let sceneTimer;
 
 const collections = [
   {key:'Pilgrimage', title:'Pilgrimage', description:'Char Dham, Do Dham & Ek Dham', photo:'slide3.jpg'},
-  {key:'Adventure', title:'Adventure', description:'Rafting, camping & Himalayan treks', photo:'adventure5.jpg'},
-  {key:'Retreats', title:'Retreats', description:'Yoga & spiritual journeys', photo:'retreat1.jpg'},
-  {key:'Destinations', title:'Destination tours', description:'Uttarakhand, Varanasi, Rajasthan & beyond', photo:'destinatio3.jpg'},
-  {key:'Cab & Coach', title:'Cab & coach', description:'Private transfers & group transport', photo:'fleetcars.jpg'},
-  {key:'Ticketing', title:'Ticketing', description:'Air, train & bus bookings', photo:'plane.webp'},
+  {key:'Adventure', title:'Adventure', description:'Rafting, camping & Himalayan treks', photo:'rafting-inner.jpg'},
+  {key:'Retreats', title:'Retreats', description:'Yoga & spiritual journeys', photo:'slide4.jpg'},
+  {key:'Destinations', title:'Destination tours', description:'Uttarakhand, Varanasi, Rajasthan & beyond', photo:'haridwar-inner.jpg'},
+  {key:'Cab & Coach', title:'Cab & coach', description:'Private transfers & group transport', photo:'car-slide1.png'},
+  {key:'Ticketing', title:'Ticketing', description:'Air, train & bus bookings', photo:'air-ticket-bg.jpg'},
 ];
 const scenes = [
   {label:'Rishikesh', film:'ganga', headline:'Follow the Ganga.<br><em>Find your journey.</em>', description:'Char Dham pilgrimages, Ganga rafting, yoga retreats and travel across India with Sagar Tour & Travel, based in Rishikesh since 2001.', image:'ganga-poster', category:'', action:'Explore journeys', credit:'Rishikesh · Uttarakhand'},
@@ -30,19 +30,53 @@ const imageUrl = name => photos[name]?.url || '';
 const image = (name, alt = '', loading = 'lazy') => {
   const photo=photos[name];
   if(!photo) return '<div class="missing-photo">Image [CLIENT TO CONFIRM]</div>';
-  return `<img src="${photo.url}" alt="${escapeHtml(alt || photo.alt)}" width="${photo.width}" height="${photo.height}" loading="${loading}" ${photo.small ? `srcset="${photo.small} ${photo.smallWidth}w, ${photo.url} ${photo.width}w" sizes="${loading==='eager'?'(max-width: 700px) 96vw, 660px':'(max-width: 560px) 48vw, 330px'}"`: ''} ${loading==='eager'?'fetchpriority="high"':''}>`;
+  return `<img src="${photo.url}" alt="${escapeHtml(alt || photo.alt)}" width="${photo.width}" height="${photo.height}" style="--focal:${photo.focal || '50% 50%'}" loading="${loading}" ${photo.small ? `srcset="${photo.small} ${photo.smallWidth}w, ${photo.url} ${photo.width}w" sizes="${loading==='eager'?'(max-width: 700px) 96vw, 660px':'(max-width: 560px) 48vw, 330px'}"`: ''} ${loading==='eager'?'fetchpriority="high"':''}>`;
 };
+let activePath='/';
+const seenCardImages = new Set();
+function cardImage(name, alt = '') {
+  const photo=photos[name];
+  if(!photo || seenCardImages.has(photo.identity || name)) return image(null);
+  seenCardImages.add(photo.identity || name);
+  return image(name,alt);
+}
+const pageLabel=slug=>pageInfo[slug]?.name || 'Page not found';
+const navigationLink=slug=>`<a href="${slug}">${escapeHtml(pageLabel(slug))}</a>`;
+function renderNavigation() {
+  nav.innerHTML=navigation.map(({slug,children})=>`
+    <div class="nav-entry">${navigationLink(slug)}${children.length ? `<details>
+    <summary aria-label="Show ${escapeHtml(pageLabel(slug))} pages">⌄</summary>
+    <div>${children.map(navigationLink).join('')}</div></details>` : ''}</div>`).join('');
+  const footer=document.querySelector('.footer-grid');
+  if(footer) {
+    footer.querySelectorAll('[data-footer-nav]').forEach(el=>el.remove());
+    footer.insertAdjacentHTML('beforeend',footerNavigation.map(([title,...slugs])=>`<section data-footer-nav><h3>${escapeHtml(title)}</h3>${slugs.map(navigationLink).join('')}${title==='Company'? '<a href="https://rzp.io/l/854K7Qher" rel="noopener">Pay now</a>' : ''}</section>`).join(''));
+  }
+}
+function breadcrumbs(path) {
+  if(path==='/') return '';
+  const tour=pathRoutes[path]?.startsWith('tour/') ? tours.find(item=>'tour/'+item.id===pathRoutes[path]) : null;
+  const parent=navigation.find(menu=>menu.children.includes(path))?.slug || (tour && routePaths[categoryLink(tour.cat).slice(1)]);
+  const ancestors=parent ? ['/',parent] : ['/'];
+  return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${ancestors.map(slug=>`<li>${navigationLink(slug)}</li>`).join('')}<li aria-current="page">${escapeHtml(pageLabel(path))}</li></ol></nav>`;
+}
 const labelFor = key => collections.find(item => item.key === key)?.title || key;
 
 const brandLogo=document.getElementById('logo');
 brandLogo.src=imageUrl('logo.png');
 brandLogo.alt='Sagar Tour & Travel';
-nav.innerHTML = `<a href="#home">Home</a><a href="#about">About</a>
-  <details><summary>Pilgrimage</summary><div><a href="#category/Pilgrimage">All pilgrimages</a><a href="#char-dham">Char Dham</a><a href="#do-dham">Do Dham</a><a href="#ek-dham">Ek Dham</a></div></details>
-  <details><summary>Destinations</summary><div><a href="#category/Destinations">All destinations</a><a href="#region/uttarakhand">Uttarakhand</a><a href="#region/varanasi">Varanasi &amp; Ayodhya</a><a href="#region/rajasthan">Rajasthan &amp; Agra</a><a href="#region/mathura">Mathura &amp; Vrindavan</a></div></details>
-  <a href="#category/Retreats">Retreats</a><a href="#category/Adventure">Adventure</a>
-  <details><summary>Travel services</summary><div><a href="#category/Cab%20%26%20Coach">Cab &amp; coach</a><a href="#category/Ticketing">Ticketing</a><a href="#tour/71">Hotels</a><a href="#tour/72">Customised tours</a></div></details>
-  <a href="#gallery">Gallery</a><a href="#our-journey">Our Journey</a><a href="#contact">Contact</a><a href="${'https://rzp.io/l/854K7Qher'}">Pay now</a>`;
+brandLogo.closest('a').setAttribute('aria-label',pageLabel('/'));
+renderNavigation();
+nav.addEventListener('toggle',event=>{
+  if(event.target.tagName==='DETAILS' && event.target.open) nav.querySelectorAll('details[open]').forEach(el=>{if(el!==event.target)el.open=false;});
+},true);
+nav.addEventListener('keydown',event=>{
+  if(event.key==='Escape') {
+    const dropdown=event.target.closest('details');
+    if(dropdown?.open){dropdown.open=false;dropdown.querySelector('summary').focus();}
+    else if(nav.classList.contains('open')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus();}
+  }
+});
 menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
 
 function searchForm(query = '', category = '') {
@@ -59,31 +93,31 @@ function searchForm(query = '', category = '') {
 function card(tour, onHome = false) {
   const detail = '#tour/' + tour.id;
   return `<article class="card ${tour.spec ? 'vehicle' : ''}">
-    <a class="card-media" href="${detail}" tabindex="-1" aria-hidden="true">${image(tour.img)}</a>
+    <a class="card-media" href="${detail}" tabindex="-1" aria-hidden="true">${cardImage(tour.img,tour.name)}</a>
     <div class="card-body">
       <div class="meta">${escapeHtml(tour.duration || tour.spec?.replaceAll('|',' · ') || tour.group || labelFor(tour.cat))}</div>
       <h3><a href="${detail}">${escapeHtml(tour.name)}</a></h3>
-      <p>${escapeHtml(homeDescriptions[tour.id] || (tour.spec ? `${tour.name} for chauffeur-driven travel. See the vehicle specifications and request a quote.` : `Explore the options for ${tour.name} and ask the team about your travel dates.`))}</p>
+      <p>${escapeHtml(tour.summary || homeDescriptions[tour.id] || (tour.spec ? `${tour.name} for chauffeur-driven travel. See the vehicle specifications and request a quote.` : `Explore the options for ${tour.name} and ask the team about your travel dates.`))}</p>
       <div class="actions"><a class="text-link" href="${detail}" aria-label="View details for ${escapeHtml(tour.name)}">View details <span aria-hidden="true">→</span></a>
       ${onHome || tour.cat === 'Pilgrimage' ? `<a class="btn outline" href="#enquire/${encodeURIComponent(tour.name)}" aria-label="Enquire now about ${escapeHtml(tour.name)}">Enquire now</a>` : ''}</div>
     </div>
   </article>`;
 }
 const grid = (items, onHome = false) => `<div class="grid ${onHome ? 'guide-grid' : ''}">${items.map(tour => card(tour, onHome)).join('')}</div>`;
-const heading = (title, intro = '') => `<div class="page-head wrap"><a class="crumb" href="#home">← Home</a><h1>${escapeHtml(title)}</h1>${intro ? `<p>${escapeHtml(intro)}</p>` : ''}</div>`;
+const heading = (title, intro = '') => `<div class="page-head wrap">${breadcrumbs(activePath)}<h1>${escapeHtml((activePath==='/'?title:pageInfo[activePath]?.name) || title)}</h1>${intro ? `<p>${escapeHtml(intro)}</p>` : ''}</div>`;
 const reviews = [
-  {name:'Michael Stoeger', excerpt:"Over the years I have been frequently in Rishikesh and any of my travel plans in the area of Uttarakhand and to an from Delhi have been so well and kindly supported by the team of Sagar Tours....", image:'destination1.jpg', place:'Uttarakhand'},
-  {name:'ShreeRam Purohit', excerpt:"Very responsible. Took immediate action on some mishappening. Wonderful food and hospitality. Great ambience. Perfect place for family, friends and Spiritual seekers. Thanks a lot!!!. ...", image:'retreat1.jpg', place:'Rishikesh retreats'},
-  {name:'Shradha Khandelwal', excerpt:"We met our driver Gurinder Singh at Delhi. We had our tour planned for 8 days and the man was jovial, cordial and very knowledgeable. Helped us with good and right information....", image:'destinatio3.jpg', place:'Heritage travel'},
-  {name:'Parikshit Sharma', excerpt:"Working with Sagar Tour and Travels was a pleasure. This is an absolutely trustworthy and honest operator. Goes the extra mile to give you good quality service. All in all,we had a good....", image:'trek1.jpg', place:'Himalayan journeys'},
-  {name:'Priyanka Anchalia', excerpt:"One of the best tour operators I have interacted with .. pankaj Ji planned out trip so well and went out of the way to ensure our plans were executed successfully without hassles...", image:'package6.jpg', place:'Pilgrimage tours'},
+  {name:'Michael Stoeger', excerpt:"Over the years I have been frequently in Rishikesh and any of my travel plans in the area of Uttarakhand and to an from Delhi have been so well and kindly supported by the team of Sagar Tours....", trip:'Uttarakhand and Delhi travel'},
+  {name:'ShreeRam Purohit', excerpt:"Very responsible. Took immediate action on some mishappening. Wonderful food and hospitality. Great ambience. Perfect place for family, friends and Spiritual seekers. Thanks a lot!!!. ..."},
+  {name:'Shradha Khandelwal', excerpt:"We met our driver Gurinder Singh at Delhi. We had our tour planned for 8 days and the man was jovial, cordial and very knowledgeable. Helped us with good and right information....", trip:'Eight-day tour departing from Delhi'},
+  {name:'Parikshit Sharma', excerpt:"Working with Sagar Tour and Travels was a pleasure. This is an absolutely trustworthy and honest operator. Goes the extra mile to give you good quality service. All in all,we had a good...."},
+  {name:'Priyanka Anchalia', excerpt:"One of the best tour operators I have interacted with .. pankaj Ji planned out trip so well and went out of the way to ensure our plans were executed successfully without hassles..."},
 ];
 const reviewSource = 'https://www.google.com/maps?cid=3042199637160566500';
-let currentReview = 0;
+
 
 function founderAndJourney() {
   return `<section class="section wrap story" id="journey">
-    <figure class="founder reveal">${image('owner.png','Pankaj Porwal, founder and proprietor of Sagar Tour & Travel')}<figcaption><strong>Pankaj Porwal</strong><span>Founder / Proprietor</span></figcaption></figure>
+    <figure class="founder reveal"><div class="founder-portrait">${image('owner.png','Pankaj Porwal, founder and proprietor of Sagar Tour & Travel')}</div><figcaption><strong>Pankaj Porwal</strong><span>Founder / Proprietor</span></figcaption></figure>
     <div class="story-copy reveal"><div class="eyebrow">Sagar Tour &amp; Travel</div><h2>Our journey</h2>
       <ol class="timeline">
         <li><span>2001</span><h3>Founded in Rishikesh</h3><p>Pankaj Porwal established Sagar Tour &amp; Travel in Rishikesh.</p></li>
@@ -100,9 +134,13 @@ function testimonials() {
       <p>Reviews shared by guests of Sagar Tour &amp; Travel.</p>
       <a class="text-link" href="${reviewSource}">Read the original reviews →</a>
     </div>
-    <div class="review-carousel reveal" aria-label="Traveller reviews">
-      <div id="review-content" aria-live="polite"></div>
-      <div class="review-controls"><button class="btn outline" type="button" data-review="-1" aria-label="Previous review">←</button><span id="review-count"></span><button class="btn outline" type="button" data-review="1" aria-label="Next review">→</button></div>
+    <div class="review-grid" aria-label="Traveller reviews">
+      ${reviews.map(review=>`<article class="review-card"><header><span class="review-initials" aria-hidden="true">${review.name.split(/\s+/).map(word=>word[0]).slice(0,2).join('')}</span>
+        <div><h3>${escapeHtml(review.name)}</h3><p>Rating: [CLIENT TO CONFIRM]</p></div></header>
+        <p class="review-trip">Trip: ${escapeHtml(review.trip || '[CLIENT TO CONFIRM]')}</p>
+        <blockquote>${escapeHtml(review.excerpt)}</blockquote>
+        <details><summary>Read more on Google</summary><p>The original site shows this review excerpt. <a class="text-link" href="${reviewSource}" rel="noopener">Open Google reviews →</a></p></details>
+      </article>`).join('')}
     </div>
     <figure class="guest-film">
       <video controls playsinline preload="none" poster="/media/ganga.webp" src="/media/travel-film.mp4" aria-label="Travel highlights film with Ganga, evening aarti, rafting and outdoor yoga"></video>
@@ -110,14 +148,6 @@ function testimonials() {
     </figure>
   </div></section>`;
 }
-function selectReview(index) {
-  currentReview = (index + reviews.length) % reviews.length;
-  const review = reviews[currentReview];
-  document.getElementById('review-content').innerHTML = `<div class="review-photo">${image(review.image, '')}<span>${review.place}</span></div>
-    <div class="review-text"><blockquote>${escapeHtml(review.excerpt)}</blockquote><strong>${escapeHtml(review.name)}</strong></div>`;
-  document.getElementById('review-count').textContent = `${currentReview+1} / ${reviews.length}`;
-}
-
 const homeLinks = [
   ['pilgrimages','Pilgrimages'],['destinations','Destinations'],['retreats','Retreats'],
   ['adventure','Rafting & camping'],['trekking','Trekking'],['travel-services','Tickets & transport'],
@@ -176,12 +206,12 @@ function destinations() {
     ['Uttarakhand','Rishikesh, Haridwar, Mussoorie, Dehradun, Nainital, Jim Corbett, Chopta and Auli.','destination1.jpg','Uttarakhand'],
     ['Varanasi','Kashi Darshan and combined pilgrimages through Prayagraj, Gaya and Ayodhya.','destination2.jpg','Varanasi & Ayodhya'],
     ['Rajasthan','Jaipur, Udaipur, Jodhpur, Jaisalmer and Pushkar itineraries.','destinatio3.jpg','Rajasthan & Agra'],
-    ['Agra','Combine Agra with Delhi and Jaipur, Pushkar and Jaipur, or Mathura and Vrindavan.','destination4.jpg','Agra'],
+    ['Agra','Combine Agra with Delhi and Jaipur, Pushkar and Jaipur, or Mathura and Vrindavan.','gallery15.jpg','Agra'],
   ];
   return `<section class="guide-band" id="destinations"><div class="section wrap guide-section">
     ${sectionHead('Popular destinations','Explore our Uttarakhand, heritage and pilgrimage circuits.',categoryLink('Destinations'),'All destinations')}
-    <div class="destination-grid">${places.map(([title,summary,photo,query]) => `<a class="destination-card" href="#search/${encodeURIComponent(query)}/Destinations">
-      ${image(photo)}<div><h3>${title}</h3><p>${summary}</p><span>Explore tours →</span></div></a>`).join('')}</div>
+    <div class="destination-grid">${places.map(([title,summary,photo,query]) => `<a class="destination-card" href="#region/${({Uttarakhand:'uttarakhand','Varanasi & Ayodhya':'varanasi','Rajasthan & Agra':'rajasthan',Agra:'rajasthan'})[query]}">
+      ${cardImage(photo,title)}<div><h3>${title}</h3><p>${summary}</p><span>Explore tours →</span></div></a>`).join('')}</div>
   </div></section>`;
 }
 
@@ -197,8 +227,8 @@ function travelServices() {
     ${sectionHead('Tickets, cabs & coaches','Book your onward travel or arrange a private transfer for your group.')}
     <div class="service-grid">
       ${pickTours([68,69,70]).map(tour => `<a class="service-card" href="${client+tour.page}">
-        ${image(tour.img)}<div><h3>${escapeHtml(tour.name)}</h3><span>Open booking form →</span></div></a>`).join('')}
-      <a class="service-card" href="${categoryLink('Cab & Coach')}">${image('fleetcars.jpg')}<div><h3>Cab &amp; coach hire</h3><span>Compare vehicles &amp; seating →</span></div></a>
+        ${cardImage(tour.img,tour.name)}<div><h3>${escapeHtml(tour.name)}</h3><span>Open booking form →</span></div></a>`).join('')}
+      <a class="service-card" href="${categoryLink('Cab & Coach')}">${cardImage('fleetcars.jpg','Cab and coach fleet')}<div><h3>Cab &amp; coach hire</h3><span>Compare vehicles &amp; seating →</span></div></a>
     </div>
     <div class="service-actions"><a class="hotel-service" href="#tour/71">${image('hotel-unavailable')}<span><strong>Hotel Booking Assistance</strong><small>Ask about rooms and stays →</small></span></a><a class="btn outline" href="https://rzp.io/l/854K7Qher">Pay via Razorpay →</a></div>
   </div></section>`;
@@ -234,7 +264,7 @@ function home() {
   </nav>
   ${trustStrip()}
   <section class="wrap category-tiles" aria-label="Travel categories">
-    ${collections.map(c=>`<a href="${categoryLink(c.key)}">${image(c.photo,c.title)}<strong>${c.title}</strong></a>`).join('')}
+    ${collections.map(c=>`<a href="${categoryLink(c.key)}">${cardImage(c.photo,c.title)}<strong>${pageLabel(routePaths[categoryLink(c.key).slice(1)])}</strong></a>`).join('')}
   </section>
   ${pilgrimages()}
   ${destinations()}
@@ -246,7 +276,6 @@ function home() {
   ${founderAndJourney()}
   ${testimonials()}
   <section class="invite-banner">
-    ${image('ganga-poster','')}
     <div class="wrap reveal"><h2>Let’s plan your trip</h2><p>Tell us where you’d like to go. Our Rishikesh team can help with an itinerary, stays, transfers and tickets.</p><a class="btn accent" href="#enquire">Plan my trip →</a></div>
   </section>
   <section class="wrap section home-enquiry">${enquiryForm()}</section>`;
@@ -330,17 +359,67 @@ function selectScene(index, autoplay = !reducedMotion.matches) {
   }
 }
 
+const hubContent = {
+  Pilgrimage:{
+    intro:'Compare Char Dham, Do Dham and Ek Dham routes, with listed departures from Rishikesh and other cities.',
+    highlights:[['Char Dham','See four-shrine routes and the original day-by-day itineraries.'],['Do Dham','Compare the listed pairs of shrines, including the helicopter option.'],['Ek Dham','Ask about the dedicated route to each individual shrine.']],
+    IDs:[0,9,13],photos:[['kedar-badri1.jpg','Original pilgrimage package photograph']],
+    question:['Where can I find pickup points and trip lengths?','Open a package to check the original route, stated duration, and departure information.'],
+  },
+  Destinations:{
+    intro:'Explore Uttarakhand, Varanasi and Ayodhya, Rajasthan and Agra, or Mathura and Vrindavan.',
+    highlights:[['Uttarakhand','Choose a base near the Ganga, in the hill towns or in Kumaon.'],['Varanasi and Ayodhya','Explore listings that connect Kashi with other pilgrimage towns.'],['Heritage and temples','Compare Rajasthan and Agra circuits with Mathura and Vrindavan.']],
+    IDs:[20,25,32],photos:[['rishikesh-inner.jpg','Rishikesh and the Ganga']],
+    question:['Where can I find the detailed itinerary?','The original site lists routes without publishing every itinerary. Unpublished schedules and inclusions are [CLIENT TO CONFIRM].'],
+  },
+  Retreats:{
+    intro:'Find yoga and spiritual retreat listings in Rishikesh, Gangotri and Varanasi.',
+    highlights:[['Rishikesh yoga','See the published yoga retreat itinerary.'],['Spiritual retreats','Compare listings in Rishikesh, Gangotri and Varanasi.'],['Booking details','Share your preferred dates and requirements so the team can confirm what is available.']],
+    IDs:[39,40,42],photos:[['rishikesh-inner.jpg','Rishikesh retreat setting from the original website']],
+    question:['Are accommodation and meals included?','See any published inclusions on the retreat page. Confirm the rest with Sagar Tour & Travel.'],
+  },
+  Adventure:{
+    intro:'Compare Ganga rafting routes, camping packages and treks listed by Sagar Tour & Travel.',
+    highlights:[['Rafting','Check the original stretch distances and published rapid grades.'],['Camping','Compare one-night, two-night and rafting-plus-camping options.'],['Trekking','Explore listings in the Valley of Flowers, Gaumukh, and other Himalayan areas.']],
+    IDs:[51,54,46],photos:[['rafting1.jpg','Rishikesh rafting on the Ganga']],
+    question:['How do I choose a rafting route or trek?','Tell the team about your group and experience. Confirm difficulty, availability and any participation requirements before booking.'],
+  },
+  'Cab & Coach':{
+    intro:'Compare chauffeur-driven vehicles and coaches for local, airport and outstation travel.',
+    highlights:[['Private cars','Compare the listed cars and their passenger capacity.'],['Group travel','Check the available Tempo Traveller and coach listings.'],['Transfers','Ask the team about pickup and drop-off options for your route.']],
+    IDs:[55,63,65],photos:[['fleetcars.jpg','Fleet image from the original cab and coach page']],
+    question:['How can I get a quote?','Provide your route, date, passenger count and any luggage requirements.'],
+  },
+  Ticketing:{
+    intro:'Find the original booking forms for train, bus and air tickets, and request help with your travel arrangements.',
+    highlights:[['Train and bus','Open the original ticket forms or ask the team for support.'],['Flights','Use the original air ticket enquiry link.'],['Hotel booking assistance','Share your destination, dates and preferences to enquire about accommodation.']],
+    IDs:[68,69,70],photos:[['air-ticket-bg.jpg','Air ticketing imagery from the original site']],
+    question:['Where do I book a ticket?','Choose the ticket type to open the corresponding original booking form.'],
+  },
+};
+function hubExtras(hub, category) {
+  return `<div class="region-landing hub-extras">
+    <section><h2>Explore these options</h2><ul class="region-tour-list">${pickTours(hub.IDs).map(t=>`<li><a href="#tour/${t.id}">${escapeHtml(t.name)} →</a></li>`).join('')}</ul></section>
+    <section class="region-faq"><h2>Frequently asked questions</h2><details><summary>${escapeHtml(hub.question[0])}</summary><p>${escapeHtml(hub.question[1])}</p></details></section>
+    <section><h2>Photos</h2><div class="gallery-grid region-gallery">${hub.photos.map(([name,caption])=>`<button type="button" class="gallery-photo" data-photo="${name}" data-caption="${escapeHtml(caption)}" aria-label="View photo">${cardImage(name,caption)}</button>`).join('')}</div><p><a class="text-link" href="#gallery">View the travel gallery →</a></p></section>
+    <section class="region-cta"><h2>Plan your trip</h2><p>Share your route, date and group size with our team.</p><a class="btn primary" href="#enquire/${encodeURIComponent(category)}">Enquire about this service →</a></section>
+  </div>`;
+}
+
 function catalog(query, category) {
   const items = tours.filter(tour => (!category || tour.cat === category) &&
     `${tour.name} ${tour.cat} ${tour.group || ''}`.toLowerCase().includes(query.toLowerCase().trim()));
+  const hub = !query && pathRoutes[activePath]?.startsWith('category/') ? hubContent[category] : null;
   const groups = [...new Set(items.map(tour => tour.group || (category ? '' : labelFor(tour.cat))))];
-  return heading(category ? labelFor(category) : 'Explore trips and services') + `<section class="wrap content">
+  return heading(category ? labelFor(category) : 'Explore trips and services',hub?.intro) + `<section class="wrap content">
+    ${hub ? `<section class="hub-highlights"><h2>Highlights</h2><div class="region-highlights">${hub.highlights.map(([label,text])=>`<article class="panel"><h3>${escapeHtml(label)}</h3><p>${escapeHtml(text)}</p></article>`).join('')}</div></section>`:''}
     ${searchForm(query, category)}
     <div class="filters" aria-label="Filter by category" style="margin-top:1rem">
       <a href="#search" ${!category ? 'aria-current="page"' : ''}>All</a>
       ${collections.map(item => `<a href="#search/${encodeURIComponent(query)}/${encodeURIComponent(item.key)}" ${category===item.key ? 'aria-current="page"' : ''}>${item.title}</a>`).join('')}
     </div>
     <div class="results-list">${items.length ? groups.map(group => `<section>${group ? `<h2>${escapeHtml(group)}</h2>` : ''}${grid(items.filter(tour => (tour.group || (category ? '' : labelFor(tour.cat))) === group))}</section>`).join('') : '<p class="empty">No trips match this search. Try another destination or category.</p>'}</div>
+    ${hub ? hubExtras(hub,category) : ''}
   </section>`;
 }
 
@@ -367,10 +446,11 @@ function packageContent(tour) {
   if (sourcePages[tour.page]) return `<div class="source-content">${sourcePages[tour.page]}</div>`;
   if (tour.plan.length) return `<h3>Itinerary overview</h3><ol>${tour.plan.map(day => `<li>${escapeHtml(day)}</li>`).join('')}</ol>`;
   if (tour.id === 71) return '<h3>Help finding a stay</h3><p>Tell the team your destination, date, group size and any room preferences. You can add your budget or preferred neighbourhood under special requirements.</p>';
-  return `<p>${escapeHtml(homeDescriptions[tour.id] || 'Contact the team for current availability, pricing and trip arrangements.')}</p><p>Detailed itinerary or service terms: [CLIENT TO CONFIRM].</p>`;
+  return `<p>${escapeHtml(tour.summary || homeDescriptions[tour.id] || 'Contact the team for current availability, pricing and trip arrangements.')}</p><p>Detailed itinerary or service terms: [CLIENT TO CONFIRM].</p>`;
 }
 
 function tourPage(tour) {
+  [tour.img,...tour.photos].forEach(name=>{if(photos[name])seenCardImages.add(photos[name].identity || name);});
   const onlineTicket = tour.cat === 'Ticketing' && tour.page;
   return heading(tour.name,tour.duration || tour.spec?.replaceAll('|',' · ') || labelFor(tour.cat)) +
     `<section class="wrap content"><div class="split"><div>
@@ -439,7 +519,13 @@ function galleryPage() {
 }
 function galleryPhotos(category) {
   document.querySelectorAll('[data-gallery]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gallery===category)));
-  const entries = category==='All' ? gallery : gallery.filter(p=>p.category===category);
+  const identities=new Set();
+  const entries=gallery.filter(entry=>{
+    const photo=photos[entry.file];
+    if(!photo || (category!=='All' && entry.category!==category) || identities.has(photo.identity || entry.file)) return false;
+    identities.add(photo.identity || entry.file);
+    return true;
+  });
   document.getElementById('gallery-photos').innerHTML=entries.map(p=>`<button type="button" class="gallery-photo" data-photo="${p.file}" data-caption="${escapeHtml(p.caption)}" aria-label="View ${escapeHtml(p.caption)}">${image(p.file,p.caption)}</button>`).join('');
 }
 function showPhoto(index) {
@@ -484,15 +570,64 @@ function seoFor(tour, currentPath) {
   document.title=info.title;
   document.querySelector('meta[name="description"]').content=info.description;
   document.querySelector('link[rel="canonical"]').href=location.origin+currentPath;
+  nav.querySelectorAll('a').forEach(link=>{
+    if(link.pathname===currentPath) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
   if(tour) {
     const schema=document.getElementById('trip-schema');
-    schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'TouristTrip',name:tour.name,description:info.description,url:location.origin+currentPath,image:location.origin+imageUrl(tour.img),provider:{'@type':'TravelAgency',name:'Sagar Tour & Travel'}});
+    schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':'TouristTrip',name:tour.name,description:info.description,url:location.origin+currentPath,...(tour.img ? {image:location.origin+imageUrl(tour.img)} : {}),provider:{'@type':'TravelAgency',name:'Sagar Tour & Travel'}});
   }
+}
+
+const regions = {
+  uttarakhand: {
+    group:'Uttarakhand',
+    intro:'Explore the Doon Valley, Ganga towns, Kumaon lake country and Himalayan trailheads. Choose a base or ask us to combine several stops.',
+    highlights:[['The Ganga towns','Rishikesh and Haridwar offer ghats, ashrams and temple visits.'],['The Doon Valley and hills','Dehradun and Mussoorie are options for a city-and-hills trip.'],['Kumaon and Garhwal','Compare Nainital, the Jim Corbett area, Chopta and Auli.']],
+    tours:[1,2,51,39], photos:[['rishikesh-inner.jpg','Rishikesh and the Ganga']],
+    questions:[['Can I combine Rishikesh and Haridwar?','Share your dates and pickup city to discuss a combined visit.'],['Can I include a trek or a wildlife visit?','Tell us which place you have in mind. Availability, access requirements and a detailed route are [CLIENT TO CONFIRM].']],
+  },
+  varanasi:{
+    group:'Varanasi & Ayodhya',
+    intro:'Start with Kashi Darshan or explore pilgrimage listings that connect Varanasi with Prayagraj, Gaya, Chitrakoot and Ayodhya.',
+    highlights:[['Kashi','Varanasi is the starting point for the Kashi Darshan listing.'],['Prayagraj and Gaya','The catalogue lists combinations with both destinations.'],['Ayodhya and Chitrakoot','Ask about including either pilgrimage stop in your route.']],
+    tours:[25,28,31], photos:[['retreat2.jpg','Varanasi imagery from the original retreat listing']],
+    questions:[['What does the Kashi Darshan tour include?','The published catalogue lists the tour. Its detailed schedule and inclusions are [CLIENT TO CONFIRM].'],['Can I start in a different city?','Tell the team your preferred pickup city so they can confirm the options.']],
+  },
+  rajasthan:{
+    group:'Rajasthan & Agra',
+    intro:'Compare the published heritage circuits through Rajasthan and Agra, including routes that connect to Delhi and Pushkar.',
+    highlights:[['The Delhi, Agra and Jaipur circuit','Visit three cities on the route listed in the original catalogue.'],['Pushkar, Jaipur and Agra','Explore an alternate circuit that begins in Pushkar.'],['Rajasthan city combinations','Compare routes through Jaipur, Udaipur, Jodhpur and Jaisalmer.']],
+    tours:[32,33,35], photos:[['gallery15.jpg','Agra gateway, original Sagar Tour & Travel gallery'],['gallery4.jpg','Original Sagar Tour & Travel heritage tour photograph']],
+    questions:[['Can I combine Agra and Rajasthan?','The catalogue includes Delhi–Agra–Jaipur and Pushkar–Jaipur–Agra. Ask for a route suited to your dates.'],['Are hotels and monument tickets included?','Package inclusions, entry fees and prices are [CLIENT TO CONFIRM].']],
+  },
+  mathura:{
+    group:'Mathura & Vrindavan',
+    intro:'Explore pilgrimage options around Mathura and Vrindavan, with a separate listing that also includes Agra.',
+    highlights:[['Mathura','Explore a pilgrimage town associated with Shri Krishna.'],['Vrindavan','Ask about the temple stops you would like to visit.'],['Agra extension','The catalogue lists a Mathura, Vrindavan and Agra combination.']],
+    tours:[37,38,32],photos:[],
+    questions:[['Can I visit both towns on one trip?','The catalogue lists a combined Mathura and Vrindavan option. Share your dates to confirm the route.'],['Which temples are included?','The temple list, visit timings and inclusions are [CLIENT TO CONFIRM].']],
+  },
+};
+function regionPage(region) {
+  const places=tours.filter(tour=>tour.cat==='Destinations' && tour.group===region.group);
+  const popular=pickTours(region.tours);
+  return heading(region.group, region.intro) + `<div class="wrap content region-landing">
+    <section><h2>Highlights</h2><div class="region-highlights">${region.highlights.map(([title,copy])=>`<article class="panel"><h3>${escapeHtml(title)}</h3><p>${escapeHtml(copy)}</p></article>`).join('')}</div></section>
+    <section><h2>Destinations and routes</h2>${grid(places,true)}</section>
+    <section><h2>Popular routes to explore</h2><p>Compare these options from our catalogue and enquire about your dates.</p>
+    <ul class="region-tour-list">${popular.map(tour=>`<li><a href="#tour/${tour.id}">${escapeHtml(tour.name)} <span aria-hidden="true">→</span></a>${tour.duration ? `<small>${escapeHtml(tour.duration)}</small>`:''}</li>`).join('')}</ul></section>
+    <section class="region-faq"><h2>Frequently asked questions</h2>${region.questions.map(([title,copy])=>`<details><summary>${escapeHtml(title)}</summary><p>${escapeHtml(copy)}</p></details>`).join('')}</section>
+    <section><h2>${escapeHtml(region.group)} gallery</h2>${region.photos.length ? `<div class="gallery-grid region-gallery">${region.photos.map(([name,caption])=>`<button type="button" class="gallery-photo" data-photo="${name}" data-caption="${escapeHtml(caption)}" aria-label="View ${escapeHtml(caption)}">${cardImage(name,caption)}</button>`).join('')}</div>`: `<p>Original photos for these destinations: [CLIENT TO CONFIRM].</p>`}<p><a class="text-link" href="#gallery">View the travel gallery →</a></p></section>
+    <section class="region-cta"><h2>Plan a trip to ${escapeHtml(region.group)}</h2><p>Share your dates, departure city and the places you want to visit.</p><a class="btn primary" href="#enquire/${encodeURIComponent(region.group)}">Enquire about this trip →</a></section>
+  </div>`;
 }
 
 function route() {
   const currentPath=location.pathname.replace(/\/$/,'') || '/';
   const hash = location.hash.slice(1) || pathRoutes[currentPath] || 'missing';
+  activePath=routePaths[hash] || currentPath;
   if (main.dataset.rendered === hash && !location.hash) {
     delete main.dataset.rendered;
     if (hash==='home') selectScene(0);
@@ -516,6 +651,7 @@ function route() {
   });
   const tour = page === 'tour' && tours.find(tour => String(tour.id) === first);
   const category = page === 'category' ? first : second;
+  seenCardImages.clear();
   clearTimeout(sceneTimer);
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded','false');
@@ -526,7 +662,6 @@ function route() {
   if (page === 'home' || page === 'main' || homeAnchor) {
     main.innerHTML = home();
     selectScene(0);
-    selectReview(0);
   } else if (page === 'gallery') {
     main.innerHTML=galleryPage(); galleryPhotos('All');
   } else if (page === 'our-journey') {
@@ -536,8 +671,7 @@ function route() {
     main.innerHTML=heading(name+' Yatra')+`<section class="wrap content">${grid(tours.filter(item=>item.group===name),true)}
       ${page==='char-dham'? `<div class="panel source-content">${sourcePages['chardham-yatra.php']}</div>`:''}</section>`;
   } else if (page === 'region') {
-    const name={'uttarakhand':'Uttarakhand','varanasi':'Varanasi & Ayodhya','rajasthan':'Rajasthan & Agra','mathura':'Mathura & Vrindavan'}[first];
-    main.innerHTML=heading(name || 'Destinations')+`<section class="wrap content">${grid(tours.filter(item=>item.cat==='Destinations' && item.group===name),true)}</section>`;
+    main.innerHTML=regions[first] ? regionPage(regions[first]) : heading('Page not found');
   } else if (page === 'category' || page === 'search') {
     const known = collections.some(item => item.key === category) ? category : '';
     main.innerHTML = catalog(page === 'search' ? first : '', known);
@@ -549,7 +683,6 @@ function route() {
     main.innerHTML = heading('The Char Dham temples') + `<section class="wrap content"><div class="panel source-content">${sourcePages['about-chardham-yatra.php']}</div></section>`;
   } else if (page === 'about') {
     main.innerHTML = heading('About Sagar Tour & Travel') + founderAndJourney() + `<section class="wrap content"><div class="panel source-content"><h3>Message from the founder</h3><p><strong>[CLIENT TO APPROVE]</strong> I founded Sagar Tour &amp; Travel in Rishikesh in 2001. Our team aims to treat every traveller like family, share practical advice and follow through on the commitments we make when you book.</p>${sourcePages['about.php']}</div></section>` + companyCredentials() + travelSupport() + testimonials();
-    selectReview(0);
   } else {
     const policies = {privacy:['Privacy Policy','privacy-policy.php'],terms:['Terms and Conditions','terms-and-conditions.php'],refund:['Refund Policy','refund-policy.php']};
     main.innerHTML = policies[page] ? heading(policies[page][0]) + `<div class="wrap content"><div class="panel source-content">${sourcePages[policies[page][1]]}<a class="text-link" href="${client+policies[page][1]}">Original policy →</a></div></div>` : heading('Page not found','This page could not be found. Browse the available packages or return to the homepage.') + '<div class="wrap content"><a class="btn primary" href="#search">Browse packages →</a></div>';
@@ -563,8 +696,6 @@ function route() {
 main.addEventListener('click', event => {
   const scene = event.target.closest('[data-scene]');
   if (scene) selectScene(Number(scene.dataset.scene));
-  const review = event.target.closest('[data-review]');
-  if (review) selectReview(currentReview + Number(review.dataset.review));
   if (event.target.closest('#print')) window.print();
 });
 document.addEventListener('submit', event => {
