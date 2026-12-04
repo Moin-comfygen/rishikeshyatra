@@ -1,0 +1,176 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.php",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery.php",
+      "destination": "/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/book.php",
+      "destination": "/plan-my-trip",
+      "statusCode": 301
+    },
+    {
+      "source": "/chardham-yatra.php",
+      "destination": "/pilgrimage/char-dham",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-chardham-yatra.php",
+      "destination": "/pilgrimage/char-dham-temples",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-rental.php",
+      "destination": "/travel-services/cab-and-coach",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy.php",
+      "destination": "/privacy-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions.php",
+      "destination": "/terms-and-conditions",
+      "statusCode": 301
+    },
+    {
+      "source": "/refund-policy.php",
+      "destination": "/refund-policy",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-from-rishikesh.php",
+      "destination": "/tours/rishikesh-to-char-dham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-from-dehradun.php",
+      "destination": "/tours/dehradun-to-char-dham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-from-haridwar.php",
+      "destination": "/tours/haridwar-to-char-dham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-from-delhi.php",
+      "destination": "/tours/delhi-to-char-dham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-from-bangalore.php",
+      "destination": "/tours/bangalore-to-char-dham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-from-mumbai.php",
+      "destination": "/tours/mumbai-to-char-dham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-from-hyderabad.php",
+      "destination": "/tours/hyderabad-to-char-dham-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/char-dham-yatra-with-hemkund-shaib.php",
+      "destination": "/tours/char-dham-with-hemkund-sahib",
+      "statusCode": 301
+    },
+    {
+      "source": "/kedarnath-dham-badrinath-dham-yatra.php",
+      "destination": "/tours/kedarnath-badrinath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/yamunotri-dham-gangotri-dham-yatra.php",
+      "destination": "/tours/yamunotri-gangotri-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/gangotri-dham-badrinath-dham-yatra.php",
+      "destination": "/tours/gangotri-badrinath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/kedarnath-dham-badrinath-dham-yatra-by-helicopter.php",
+      "destination": "/tours/kedarnath-badrinath-by-helicopter-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/kedarnath-dham-yatra.php",
+      "destination": "/tours/kedarnath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/badrinath-dham-yatra.php",
+      "destination": "/tours/badrinath-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/yamunotri-dham-yatra.php",
+      "destination": "/tours/yamunotri-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/gangotri-dham-yatra.php",
+      "destination": "/tours/gangotri-yatra",
+      "statusCode": 301
+    },
+    {
+      "source": "/rishikesh-yoga-retreat.php",
+      "destination": "/tours/rishikesh-yoga-retreat",
+      "statusCode": 301
+    },
+    {
+      "source": "/rafting-packages.php",
+      "destination": "/tours/river-rafting-in-rishikesh",
+      "statusCode": 301
+    },
+    {
+      "source": "/camping-1night-2days.php",
+      "destination": "/tours/camping-1-night-2-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/camping-2night-3days.php",
+      "destination": "/tours/camping-2-nights-3-days",
+      "statusCode": 301
+    },
+    {
+      "source": "/train-booking.php",
+      "destination": "/tours/train-ticket",
+      "statusCode": 301
+    },
+    {
+      "source": "/bus-booking.php",
+      "destination": "/tours/bus-ticket",
+      "statusCode": 301
+    },
+    {
+      "source": "/booking.php",
+      "destination": "/tours/air-ticket",
+      "statusCode": 301
+    }
+  ]
+}
