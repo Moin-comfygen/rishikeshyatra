@@ -173,3 +173,12 @@ Original-site photos and badges mapped to local WebP files. The existing hero an
 | [air-ticket-bg.jpg](https://www.rishikeshyatra.com/images/air-ticket-bg.jpg) | [images/air-ticket-bg.jpg.webp](images/air-ticket-bg.jpg.webp) | Home ticketing and service gallery |
 | [rafting-inner.jpg](https://www.rishikeshyatra.com/images/rafting-inner.jpg) | [images/rafting-inner.jpg.webp](images/rafting-inner.jpg.webp) | Home adventure category |
 | [kedarnath-inner.jpg](https://www.rishikeshyatra.com/images/kedarnath-inner.jpg) | [images/kedarnath-inner.jpg.webp](images/kedarnath-inner.jpg.webp) | Kedarnath Yatra card and package |
+
+
+## Travel-service photo update
+
+| Source | Local file | Usage |
+| --- | --- | --- |
+| [Passenger airplane](https://www.pexels.com/photo/passenger-airplane-taking-off-from-airport-runway-37848905/) | [3840 px](images/air-ticket-photo.webp), [1440 px](images/air-ticket-photo-1440.webp), [640 px](images/air-ticket-photo-640.webp) | Air Ticket |
+| [White coach](https://www.pexels.com/photo/bus-parked-on-a-parking-lot-18029609/) | [1920 px](images/bus-ticket-photo.webp), [640 px](images/bus-ticket-photo-640.webp) | Bus Ticket |
+| [Hotel guest room](https://www.pexels.com/photo/luxury-hotel-room-with-modern-interior-design-34672504/) | [1920 px](images/hotel-booking-photo.webp), [640 px](images/hotel-booking-photo-640.webp) | Hotel Booking Assistance, illustrative |

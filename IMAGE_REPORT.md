@@ -1,6 +1,6 @@
 # Image report
 
-- Hotel assistance has no published original photograph. Its page uses a client-confirmation placeholder.
+- Hotel assistance has no published original photograph. At the client’s request, it now uses a clearly labelled illustrative hotel image.
 - Original gallery files without captions use neutral labels. Category filters use photos associated with original tour listings.
 - Small logos and certificates use contained frames. The dimensions below describe the available optimised copies.
 
@@ -106,7 +106,15 @@ The original gallery and tour images were reviewed against their subjects. Cards
 | Dayara Bugyal Trek | [/tours/dayara-bugyal-trek](https://rishikeshyatra.vercel.app/tours/dayara-bugyal-trek) |
 | Nag Tibba Trek | [/tours/nag-tibba-trek](https://rishikeshyatra.vercel.app/tours/nag-tibba-trek) |
 | Har Ki Dun Trek | [/tours/har-ki-dun-trek](https://rishikeshyatra.vercel.app/tours/har-ki-dun-trek) |
-| Hotel Booking Assistance | [/tours/hotel-booking-assistance](https://rishikeshyatra.vercel.app/tours/hotel-booking-assistance) |
 | Customised Tour Packages | [/tours/customised-tour-packages](https://rishikeshyatra.vercel.app/tours/customised-tour-packages) |
 
 A neutral confirmation placeholder is used until the client provides an original photo for the listing. When a photo is already used by another card on the same page, the additional card never repeats it.
+
+
+## Travel-service photo update
+
+The client requested new photographs for the flight, coach and hotel listings. Each uses a distinct Pexels photograph.
+
+- Air Ticket uses a 3840 × 2560 export from a 6000 × 4000 original. A 1440 px and a 640 px variant reduce data use on smaller screens. [Source photograph](https://www.pexels.com/photo/passenger-airplane-taking-off-from-airport-runway-37848905/)
+- Bus Ticket uses a white passenger coach photograph. [Source photograph](https://www.pexels.com/photo/bus-parked-on-a-parking-lot-18029609/)
+- Hotel Booking Assistance uses an illustrative guest-room photograph. [Source photograph](https://www.pexels.com/photo/luxury-hotel-room-with-modern-interior-design-34672504/)

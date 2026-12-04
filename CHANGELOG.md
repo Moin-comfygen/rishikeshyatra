@@ -13,3 +13,11 @@
 - Replaced the review carousel with the five original review excerpts in equal-height expandable cards.
 - Removed repeated card photography and documented missing or low-resolution originals.
 - Built out destination and service landing pages and replaced the founder’s decorative frame with a tonal background and shadow.
+
+
+## Travel service and enquiry update
+
+- Added distinct real photographs for Air Ticket, Bus Ticket and Hotel Booking Assistance. The airplane photo is available at 3840 × 2560.
+- Simplified the primary navigation and changed the header wordmark to Sagar Tour & Travel.
+- Replaced the inline homepage enquiry with a dismissible prompt after 20 seconds, capped at one per browser-tab session.
+- Redesigned the Rishikesh credentials band to highlight the company’s 2001 establishment.

@@ -223,3 +223,10 @@ The table below records fresh browser checks for the revised build, including sh
 | [Customised Tour Packages](https://rishikeshyatra.vercel.app/tours/customised-tour-packages) | Pass | 1 photos; 3 placeholders | Listing and enquiry; unpublished details flagged | Pass | Pass |
 
 This check validates the URLs rendered by the site. Third-party booking and payment transactions were not submitted.
+
+
+## Latest client changes
+
+The header now shows Home, Pilgrimage, Destinations, Retreats and Adventure, plus Plan my trip. Other pages are accessible from the footer and contextual links. Home is the requested navigation label for the homepage; the video headline remains in place.
+
+The three service pages now use distinct photographs, documented in the [image manifest](IMAGE_MANIFEST.md). The homepage enquiry uses the existing trip enquiry and WhatsApp handoff in a timed dialog. The homepage still includes package search.

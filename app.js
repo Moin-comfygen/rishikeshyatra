@@ -30,7 +30,7 @@ const imageUrl = name => photos[name]?.url || '';
 const image = (name, alt = '', loading = 'lazy') => {
   const photo=photos[name];
   if(!photo) return '<div class="missing-photo">Image [CLIENT TO CONFIRM]</div>';
-  return `<img src="${photo.url}" alt="${escapeHtml(alt || photo.alt)}" width="${photo.width}" height="${photo.height}" style="--focal:${photo.focal || '50% 50%'}" loading="${loading}" ${photo.small ? `srcset="${photo.small} ${photo.smallWidth}w, ${photo.url} ${photo.width}w" sizes="${loading==='eager'?'(max-width: 700px) 96vw, 660px':'(max-width: 560px) 48vw, 330px'}"`: ''} ${loading==='eager'?'fetchpriority="high"':''}>`;
+  return `<img src="${photo.url}" alt="${escapeHtml(alt || photo.alt)}" width="${photo.width}" height="${photo.height}" style="--focal:${photo.focal || '50% 50%'}" loading="${loading}" ${photo.small ? `srcset="${photo.small} ${photo.smallWidth}w, ${photo.medium ? `${photo.medium} ${photo.mediumWidth}w, ` : ''}${photo.url} ${photo.width}w" sizes="${loading==='eager'?'(max-width: 700px) 96vw, 660px':'(max-width: 560px) 48vw, 330px'}"`: ''} ${loading==='eager'?'fetchpriority="high"':''}>`;
 };
 let activePath='/';
 const seenCardImages = new Set();
@@ -43,7 +43,8 @@ function cardImage(name, alt = '') {
 const pageLabel=slug=>pageInfo[slug]?.name || 'Page not found';
 const navigationLink=slug=>`<a href="${slug}">${escapeHtml(pageLabel(slug))}</a>`;
 function renderNavigation() {
-  nav.innerHTML=navigation.map(({slug,children})=>`
+  const mainSections=['/pilgrimage','/destinations','/retreats','/adventure'];
+  nav.innerHTML='<div class="nav-entry"><a href="/">Home</a></div>'+navigation.filter(({slug})=>mainSections.includes(slug)).map(({slug,children})=>`
     <div class="nav-entry">${navigationLink(slug)}${children.length ? `<details>
     <summary aria-label="Show ${escapeHtml(pageLabel(slug))} pages">⌄</summary>
     <div>${children.map(navigationLink).join('')}</div></details>` : ''}</div>`).join('');
@@ -64,8 +65,8 @@ const labelFor = key => collections.find(item => item.key === key)?.title || key
 
 const brandLogo=document.getElementById('logo');
 brandLogo.src=imageUrl('logo.png');
-brandLogo.alt='Sagar Tour & Travel';
-brandLogo.closest('a').setAttribute('aria-label',pageLabel('/'));
+brandLogo.alt='';
+brandLogo.closest('a').setAttribute('aria-label','Sagar Tour & Travel home');
 renderNavigation();
 nav.addEventListener('toggle',event=>{
   if(event.target.tagName==='DETAILS' && event.target.open) nav.querySelectorAll('details[open]').forEach(el=>{if(el!==event.target)el.open=false;});
@@ -230,7 +231,7 @@ function travelServices() {
         ${cardImage(tour.img,tour.name)}<div><h3>${escapeHtml(tour.name)}</h3><span>Open booking form →</span></div></a>`).join('')}
       <a class="service-card" href="${categoryLink('Cab & Coach')}">${cardImage('fleetcars.jpg','Cab and coach fleet')}<div><h3>Cab &amp; coach hire</h3><span>Compare vehicles &amp; seating →</span></div></a>
     </div>
-    <div class="service-actions"><a class="hotel-service" href="#tour/71">${image('hotel-unavailable')}<span><strong>Hotel Booking Assistance</strong><small>Ask about rooms and stays →</small></span></a><a class="btn outline" href="https://rzp.io/l/854K7Qher">Pay via Razorpay →</a></div>
+    <div class="service-actions"><a class="hotel-service" href="#tour/71">${cardImage('hotel-booking-photo','Illustrative hotel guest room')}<span><strong>Hotel Booking Assistance</strong><small>Ask about rooms and stays →</small></span></a><a class="btn outline" href="https://rzp.io/l/854K7Qher">Pay via Razorpay →</a></div>
   </div></section>`;
 }
 
@@ -277,8 +278,7 @@ function home() {
   ${testimonials()}
   <section class="invite-banner">
     <div class="wrap reveal"><h2>Let’s plan your trip</h2><p>Tell us where you’d like to go. Our Rishikesh team can help with an itinerary, stays, transfers and tickets.</p><a class="btn accent" href="#enquire">Plan my trip →</a></div>
-  </section>
-  <section class="wrap section home-enquiry">${enquiryForm()}</section>`;
+  </section>`;
 }
 
 let revealObserver;
@@ -423,10 +423,10 @@ function catalog(query, category) {
   </section>`;
 }
 
-function enquiryForm(service = '') {
+function enquiryForm(service = '', assisted = false) {
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format();
   return `<form class="panel trip-form" data-enquiry>
-    <div class="trip-form-heading"><h3>Tell us about your trip</h3><p>${service ? escapeHtml(service) : 'Share your travel plans with our Rishikesh team.'}</p></div>
+    <div class="trip-form-heading"><h3>${assisted ? 'Let us help plan your trip' : 'Tell us about your trip'}</h3><p>${assisted ? 'Share a few details and a member of our Rishikesh travel team can help tailor your route, stays and transfers.' : service ? escapeHtml(service) : 'Share your travel plans with our Rishikesh team.'}</p></div>
     <div class="form-grid">
       <label>Full name<input name="Name" autocomplete="name" required maxlength="100"></label>
       <label>Email<input name="Email" type="email" autocomplete="email" required maxlength="150"></label>
@@ -454,9 +454,10 @@ function tourPage(tour) {
   const onlineTicket = tour.cat === 'Ticketing' && tour.page;
   return heading(tour.name,tour.duration || tour.spec?.replaceAll('|',' · ') || labelFor(tour.cat)) +
     `<section class="wrap content"><div class="split"><div>
-      <div class="package-images">${image(tour.img, tour.name, 'eager').replace('<img','<img class="detail-photo"')}${(tour.photos || []).length ? `<div class="package-thumbs">${tour.photos.map((file,i)=>`<button type="button" data-photo="${file}" data-caption="${escapeHtml(tour.name)} · Photo ${i+1}" aria-label="View package photo ${i+1}">${image(file,tour.name)}</button>`).join('')}</div>`:''}</div>
+      <div class="package-images">${image(tour.img, photos[tour.img]?.alt || tour.name, 'eager').replace('<img','<img class="detail-photo"')}${(tour.photos || []).length ? `<div class="package-thumbs">${tour.photos.map((file,i)=>`<button type="button" data-photo="${file}" data-caption="${escapeHtml(tour.name)} · Photo ${i+1}" aria-label="View package photo ${i+1}">${image(file,tour.name)}</button>`).join('')}</div>`:''}</div>
       <div class="panel"><a class="crumb" href="${categoryLink(tour.cat)}">← ${labelFor(tour.cat)}</a>
       <h2 class="detail-heading">Trip details</h2><dl class="quick-facts"><div><dt>Package</dt><dd>${escapeHtml(tour.name)}</dd></div><div><dt>${tour.duration?'Duration':'Service'}</dt><dd>${escapeHtml(tour.duration || labelFor(tour.cat))}</dd></div></dl>
+      ${tour.id===71 ? '<p class="image-note">Illustrative accommodation photograph. Ask our team about available hotels.</p>' : ''}
       ${packageContent(tour)}
       ${tour.cat==='Pilgrimage' ? '<p>Travel season and unavailable inclusion details: [CLIENT TO CONFIRM]. Confirm horse, pony or palki arrangements with the team.</p>' : ''}
       <div class="actions">
@@ -492,11 +493,17 @@ const agencyServices = [
 ];
 
 function trustStrip() {
-  return `<section class="wrap trust-strip" aria-label="Company credentials"><strong>Based in Rishikesh since 2001</strong>
-    ${membershipImages.slice(0,4).map(([file,description])=>image(file,description)).join('')}
-    <a class="text-link" href="#about">Memberships &amp; authorised agents →</a></section>`;
+  return `<section class="wrap trust-strip" aria-labelledby="rishikesh-trust-title">
+    <div class="trust-origin">
+      <div class="trust-founded"><span>Established</span><strong>2001</strong></div>
+      <div class="trust-story"><h2 id="rishikesh-trust-title">Local expertise, rooted in Rishikesh</h2>
+        <p>Since 2001, our Rishikesh team has helped travellers plan pilgrimages, Himalayan adventures and journeys across India.</p></div>
+    </div>
+    <div class="trust-credentials"><div class="trust-badges">
+      ${membershipImages.slice(0,4).map(([file,description])=>image(file,description)).join('')}
+    </div><a class="text-link" href="#about">Meet the team and view credentials →</a></div>
+  </section>`;
 }
-
 function companyCredentials() {
   return `<section class="section wrap credentials">
     ${sectionHead('Memberships and registrations','Certificates and memberships published by Sagar Tour &amp; Travel.')}
@@ -732,6 +739,35 @@ document.addEventListener('submit', event => {
   opened.click();
 });
 const enquiryDialog=document.getElementById('enquiry-dialog');
+const enquiryPromptKey='sagar-trip-enquiry-offered';
+let offeredInPage=false;
+function enquiryPromptSeen() {
+  try { return offeredInPage || sessionStorage.getItem(enquiryPromptKey)==='1'; }
+  catch { return offeredInPage; }
+}
+function showEnquiry(service='', assisted=false) {
+  offeredInPage=true;
+  try { sessionStorage.setItem(enquiryPromptKey,'1'); } catch {}
+  document.getElementById('enquiry-dialog-form').innerHTML=enquiryForm(service,assisted);
+  enquiryDialog.showModal();
+}
+function offerHomepageEnquiry() {
+  if(location.pathname!=='/' || !main.querySelector('.hero-editorial') || enquiryPromptSeen()) return;
+  if(document.hidden) {
+    document.addEventListener('visibilitychange',offerHomepageEnquiry,{once:true});
+    return;
+  }
+  if(nav.classList.contains('open')) {
+    setTimeout(offerHomepageEnquiry,1000);
+    return;
+  }
+  const openDialog=document.querySelector('dialog[open]');
+  if(openDialog) {
+    openDialog.addEventListener('close',offerHomepageEnquiry,{once:true});
+    return;
+  }
+  showEnquiry('',true);
+}
 document.addEventListener('click',event=>{
   const photoButton=event.target.closest('[data-photo]');
   if(photoButton) {
@@ -746,10 +782,10 @@ document.addEventListener('click',event=>{
   const enquiry=event.target.closest('[data-enquire], a[href*="#enquire/"]');
   if(enquiry) {
     event.preventDefault();
-    document.getElementById('enquiry-dialog-form').innerHTML=enquiryForm(enquiry.dataset.enquire || decodeURIComponent(enquiry.hash.slice(9)));
-    enquiryDialog.showModal();
+    showEnquiry(enquiry.dataset.enquire || decodeURIComponent(enquiry.hash.slice(9)));
   }
   if(event.target.closest('#back-top')) window.scrollTo({top:0,behavior:reducedMotion.matches?'instant':'smooth'});
 });
 window.addEventListener('hashchange', route);
 route();
+if(location.pathname==='/' && !enquiryPromptSeen()) setTimeout(offerHomepageEnquiry,Math.max(0,20000-performance.now()));
